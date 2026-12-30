@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import '../styles/site.css';
-import { TRADES, CREW, STEPS, PRICES, CHIPS } from '../data/home';
+import { TRADES, CREW, STEPS, PRICES } from '../data/home';
 
 const title = 'Profi Prerábky Team – Kompletné rekonštrukcie s vlastnými remeselníkmi';
 const description = 'Kompletné rekonštrukcie bytov, domov a kancelárií v Bratislave. Prerábky, elektrikár, vodár a stolárstvo v jednom tíme.';
@@ -300,15 +300,13 @@ const ba = TRADES[0];
 <div style="position:fixed;right:max(16px, env(safe-area-inset-right, 0px));bottom:max(16px, env(safe-area-inset-bottom, 0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px">
   <div id="chat" role="dialog" aria-label="S čím pomôžeme?" hidden class="panel" style="width:min(340px, calc(100vw - 32px));border-top:3px solid var(--green);box-shadow:0 12px 32px rgba(21,32,42,0.18)">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)">
-      <span style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--ink-muted)">ASISTENT · ODPOVEDÁ AI</span>
+      <span style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--ink-muted)">ASISTENT · UKÁŽKA</span>
       <button type="button" id="chat-close" aria-label="Zavrieť" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:var(--ink-muted);cursor:pointer">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
       </button>
     </div>
     <div id="chat-msgs" style="padding:16px;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px"></div>
-    <div id="chat-chips" style="display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px">
-      {CHIPS.map((c) => <button type="button" class="chip chat-chip" style="min-height:36px;padding:0 14px;font-size:12px">{c}</button>)}
-    </div>
+    <div id="chat-chips" style="display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px"></div>
     <div id="chat-actions" hidden style="display:flex;flex-direction:column;gap:8px;padding:0 16px 14px">
       <a id="chat-wa" href="https://wa.me/421948536398" class="btn btn--pri" style="justify-content:center;min-height:46px;padding:0 18px"><Fragment set:html={waIcon} /> Pokračovať cez WhatsApp</a>
       <button type="button" id="chat-new" class="more" style="justify-content:center;align-self:center;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;margin-top:4px">Nový rozhovor</button>
@@ -396,17 +394,43 @@ const ba = TRADES[0];
     $('lead-sent').hidden = false;
   });
 
-  // Asistent: skutočný rozhovor s AI cez edge funkciu, ktorá na konci vytvorí objednávku
-  const CHAT_URL = 'https://oyppsauicdayojgdyldc.supabase.co/functions/v1/chat';
+  // Asistent: UKÁŽKA rozhovoru. Ukazuje, ako sa bude pýtať a čo vznikne. Nič sa neodosiela.
+  // Ostrú verziu (AI, ukladanie, e-mail, WhatsApp) doplní agentúra podľa docs/CHAT-SPEC.md.
   type Msg = { who: 'bot' | 'me'; text: string };
-  const GREETING = 'Dobrý deň. Som asistent Profi Prerábky Team. Napíšte, s čím potrebujete pomôcť, a spolu pripravíme objednávku. Alebo si vyberte z možností nižšie.';
-  let msgs: Msg[] = [{ who: 'bot', text: GREETING }];
+  type Step = { key: string; ask: (a: Record<string, string>) => string; chips?: string[]; optional?: string };
+  const STEPS_Q: Step[] = [
+    { key: 'what', ask: () => 'Dobrý deň, rád pomôžem. Čo potrebujete urobiť?', chips: ['Elektrina', 'Voda alebo kúpeľňa', 'Klimatizácia', 'Menšia oprava', 'Celá rekonštrukcia', 'Nábytok na mieru'] },
+    { key: 'detail', ask: (a) => `Rozumiem, ${a.what.toLowerCase()}. Povedzte mi niečo bližšie: čo sa deje alebo čo by ste chceli mať hotové?` },
+    { key: 'where', ask: () => 'Kde to je? Stačí mestská časť alebo obec.' },
+    { key: 'when', ask: () => 'Kedy by vám to vyhovovalo? Môžete uviesť aj viac dní, termín potvrdí náš manažér.', chips: ['Čo najskôr', 'Tento týždeň', 'Budúci týždeň', 'Dohodneme sa'] },
+    { key: 'name', ask: () => 'Ako sa môžem k vám prihovoriť?' },
+    { key: 'phone', ask: (a) => `Ďakujem, ${a.name}. Na aké číslo vám môže zavolať majster?` },
+    { key: 'email', ask: () => 'A e-mail? Pošleme vám naň zhrnutie objednávky.', chips: ['Bez e-mailu'] },
+  ];
+  let msgs: Msg[] = [];
+  let answers: Record<string, string> = {};
+  let stepIdx = 0;
+  let phase: 'ask' | 'confirm' | 'done' = 'ask';
   let waUrl = '';
   let busy = false;
-  let done = false;
 
   const chat = $('chat');
   const chatInput = $<HTMLInputElement>('chatin');
+
+  const summaryLines = () => [
+    'Čo: ' + answers.what + (answers.detail ? ' – ' + answers.detail : ''),
+    'Kde: ' + answers.where,
+    'Kedy: ' + answers.when,
+    'Meno: ' + answers.name,
+    'Telefón: ' + answers.phone,
+    'E-mail: ' + (answers.email || 'neuvedený'),
+  ];
+
+  function chipsFor(): string[] {
+    if (phase === 'confirm') return ['Súhlasím a odoslať objednávku', 'Opraviť údaje'];
+    if (phase === 'ask') return STEPS_Q[stepIdx].chips || [];
+    return [];
+  }
 
   function renderMsgs() {
     const box = $('chat-msgs');
@@ -414,61 +438,94 @@ const ba = TRADES[0];
       const wrap = document.createElement('div');
       wrap.style.cssText = 'display:flex;justify-content:' + (m.who === 'me' ? 'flex-end' : 'flex-start');
       const b = document.createElement('div');
-      b.style.cssText = (m.who === 'me'
-        ? 'max-width:84%;background:#51ae4b;color:#0d1215;'
-        : 'max-width:88%;background:#eef2f4;color:#15202a;')
+      b.style.cssText = (m.who === 'me' ? 'max-width:84%;background:#51ae4b;color:#0d1215;' : 'max-width:88%;background:#eef2f4;color:#15202a;')
         + 'padding:10px 14px;font-size:14px;line-height:1.55;white-space:pre-wrap';
       b.textContent = m.text;
       wrap.append(b);
       return wrap;
     }));
     box.scrollTop = box.scrollHeight;
-    $('chat-chips').hidden = msgs.length > 1;
-    $('chat-actions').hidden = !done;
+    const chips = $('chat-chips');
+    chips.replaceChildren(...chipsFor().map((c) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.style.cssText = 'min-height:36px;padding:0 14px;font-size:12px';
+      b.textContent = c;
+      b.addEventListener('click', () => reply(c));
+      return b;
+    }));
+    chips.hidden = busy || chipsFor().length === 0;
+    $('chat-actions').hidden = phase !== 'done';
     $<HTMLAnchorElement>('chat-wa').href = waUrl || 'https://wa.me/421948536398';
-    chatInput.disabled = busy || done;
-    chatInput.placeholder = done ? 'Objednávka je odoslaná' : 'Napíšte, s čím potrebujete pomôcť…';
+    chatInput.disabled = phase === 'done';
+    chatInput.placeholder = phase === 'done' ? 'Objednávka je odoslaná (ukážka)' : phase === 'confirm' ? 'Napíšte, čo opraviť…' : 'Napíšte odpoveď…';
   }
 
-  async function ask(text: string) {
-    const q = text.trim();
-    if (!q || busy || done) return;
-    msgs.push({ who: 'me', text: q });
-    chatInput.value = '';
+  function say(text: string, delay = 650): Promise<void> {
     busy = true;
     msgs.push({ who: 'bot', text: '…' });
     renderMsgs();
-    const history = msgs.filter((m) => m.text !== '…').slice(1).map((m) => ({ role: m.who === 'me' ? 'user' : 'assistant', content: m.text }));
-    let reply = '';
-    try {
-      const r = await fetch(CHAT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }) });
-      if (!r.ok) throw new Error(String(r.status));
-      const data = await r.json();
-      reply = data.reply || '';
-      if (data.order) { done = true; waUrl = data.order.wa_url || ''; }
-    } catch {
-      reply = answer(q) + '\n\nAsistent je momentálne mimo prevádzky. Napíšte nám na WhatsApp alebo zavolajte na +421 948 536 398.';
-      waUrl = 'https://wa.me/421948536398?text=' + encodeURIComponent('Dobrý deň, píšem z webu. ' + q);
-      done = true;
-    }
-    msgs = msgs.filter((m) => m.text !== '…');
-    msgs.push({ who: 'bot', text: reply });
-    busy = false;
+    return new Promise((res) => setTimeout(() => {
+      msgs = msgs.filter((m) => m.text !== '…');
+      msgs.push({ who: 'bot', text });
+      busy = false;
+      renderMsgs();
+      res();
+    }, reduce ? 0 : delay));
+  }
+
+  async function askCurrent() { await say(STEPS_Q[stepIdx].ask(answers)); }
+
+  async function confirmStep() {
+    phase = 'confirm';
+    await say('Skontrolujme to:\n\n' + summaryLines().join('\n') + '\n\nOdoslaním súhlasíte so spracovaním osobných údajov na vybavenie dopytu (Ochrana osobných údajov: /gdpr). Ak je všetko v poriadku, odošlem objednávku.', 900);
+  }
+
+  async function finish() {
+    phase = 'done';
+    const ref = 'PPT-' + Math.floor(1000 + Math.random() * 9000);
+    const text = 'Dobrý deň, posielam dopyt ' + ref + ' z webu.\n\n' + summaryLines().join('\n');
+    waUrl = 'https://wa.me/421948536398?text=' + encodeURIComponent(text);
+    await say('Hotovo, objednávka ' + ref + ' je odoslaná.\n\n' + (answers.email ? 'Potvrdenie sme vám poslali na ' + answers.email + '. ' : '') + 'Náš tím dostal rovnaký súhrn. Ozveme sa do 4 hodín v pracovnom čase (Po–Pi 8:30–17:00), termín potvrdí manažér.\n\nFotky priestoru nám môžete poslať na WhatsApp.\n\n[UKÁŽKA: v ostrej verzii sa e-mail odošle tímu aj zákazníkovi a objednávka sa uloží do databázy.]', 900);
+  }
+
+  async function reply(raw: string) {
+    const q = raw.trim();
+    if (!q || busy || phase === 'done') return;
+    msgs.push({ who: 'me', text: q });
+    chatInput.value = '';
     renderMsgs();
-    if (!done) chatInput.focus();
+
+    if (phase === 'confirm') {
+      if (/^(súhlas|ano|áno|odosl|ok|sedí|sedi)/i.test(q)) { await finish(); return; }
+      phase = 'ask'; stepIdx = 0; answers = {};
+      await say('Dobre, prejdime to ešte raz. ' + STEPS_Q[0].ask(answers));
+      return;
+    }
+
+    // otázka mimo scenára: odpovieme a vrátime sa k otázke
+    if (q.includes('?') && stepIdx > 0 && stepIdx < 4) {
+      await say(answer(q), 800);
+      await askCurrent();
+      return;
+    }
+
+    const step = STEPS_Q[stepIdx];
+    answers[step.key] = step.key === 'email' && /^bez/i.test(q) ? '' : q;
+    stepIdx++;
+    if (stepIdx >= STEPS_Q.length) await confirmStep(); else await askCurrent();
   }
 
   const setChat = (open: boolean) => {
     chat.hidden = !open;
     $('chat-toggle').setAttribute('aria-expanded', String(open));
     $('chat-toggle-label').textContent = open ? 'Zavrieť' : 'S čím pomôžeme?';
-    if (open && !done) chatInput.focus();
+    if (open && msgs.length === 0) askCurrent();
+    if (open && phase !== 'done') chatInput.focus();
   };
   $('chat-toggle').addEventListener('click', () => setChat(chat.hidden));
   $('chat-close').addEventListener('click', () => setChat(false));
-  $('chat-new').addEventListener('click', () => { msgs = [{ who: 'bot', text: GREETING }]; done = false; waUrl = ''; renderMsgs(); chatInput.focus(); });
-  document.querySelectorAll<HTMLButtonElement>('.chat-chip').forEach((c) => c.addEventListener('click', () => ask(c.textContent || '')));
-  $<HTMLFormElement>('chat-form').addEventListener('submit', (e) => { e.preventDefault(); ask(chatInput.value); });
-
-  renderMsgs();
+  $('chat-new').addEventListener('click', () => { msgs = []; answers = {}; stepIdx = 0; phase = 'ask'; waUrl = ''; askCurrent(); });
+  $<HTMLFormElement>('chat-form').addEventListener('submit', (e) => { e.preventDefault(); reply(chatInput.value); });
 </script>
