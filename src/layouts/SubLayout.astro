@@ -4,11 +4,11 @@ import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import '../styles/site.css';
 
-interface Props { title: string; description?: string; current?: string }
-const { title, description, current } = Astro.props;
+interface Props { title: string; description?: string; current?: string; cls?: string }
+const { title, description, current, cls } = Astro.props;
 ---
 <BaseLayout title={title} description={description}>
-  <div class="home">
+  <div class:list={["home", cls]}>
     <SiteHeader current={current} />
     <slot />
     <SiteFooter />

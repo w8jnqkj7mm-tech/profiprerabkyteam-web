@@ -119,3 +119,5 @@ body { margin: 0; background: #101c24; }
 .doc a { color: #51AE4B; }
 .doc .todo { color: #FFC65C; }
 .job-item { display: flex; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid rgba(238,240,243,0.08); font-size: 15px; line-height: 1.5; }
+
+.sub-burger { display: none; width: 44px; height: 44px; place-items: center; border-radius: 50%; border: 1px solid rgba(238,240,243,0.3); background: transparent; color: #EEF0F3; cursor: pointer; }
