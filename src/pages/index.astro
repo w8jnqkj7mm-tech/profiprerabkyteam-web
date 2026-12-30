@@ -338,6 +338,8 @@ const ba = TRADES[0];
 
 <script>
   import { answer } from '../data/home';
+  import { WHAT_CHIPS, detectCategory } from '../data/produkty';
+  import type { Category } from '../data/produkty';
 
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -397,16 +399,19 @@ const ba = TRADES[0];
   // Asistent: UKÁŽKA rozhovoru. Ukazuje, ako sa bude pýtať a čo vznikne. Nič sa neodosiela.
   // Ostrú verziu (AI, ukladanie, e-mail, WhatsApp) doplní agentúra podľa docs/CHAT-SPEC.md.
   type Msg = { who: 'bot' | 'me'; text: string };
-  type Step = { key: string; ask: (a: Record<string, string>) => string; chips?: string[]; optional?: string };
-  const STEPS_Q: Step[] = [
-    { key: 'what', ask: () => 'Dobrý deň, rád pomôžem. Čo potrebujete urobiť?', chips: ['Elektrina', 'Voda alebo kúpeľňa', 'Klimatizácia', 'Menšia oprava', 'Celá rekonštrukcia', 'Nábytok na mieru'] },
-    { key: 'detail', ask: (a) => `Rozumiem, ${a.what.toLowerCase()}. Povedzte mi niečo bližšie: čo sa deje alebo čo by ste chceli mať hotové?` },
-    { key: 'where', ask: () => 'Kde to je? Stačí mestská časť alebo obec.' },
-    { key: 'when', ask: () => 'Kedy by vám to vyhovovalo? Môžete uviesť aj viac dní, termín potvrdí náš manažér.', chips: ['Čo najskôr', 'Tento týždeň', 'Budúci týždeň', 'Dohodneme sa'] },
-    { key: 'name', ask: () => 'Ako sa môžem k vám prihovoriť?' },
-    { key: 'phone', ask: (a) => `Ďakujem, ${a.name}. Na aké číslo vám môže zavolať majster?` },
-    { key: 'email', ask: () => 'A e-mail? Pošleme vám naň zhrnutie objednávky.', chips: ['Bez e-mailu'] },
-  ];
+  type Step = { key: string; ask: (a: Record<string, string>) => string; chips?: string[] };
+  const BASE: Record<string, Step> = {
+    what: { key: 'what', ask: () => 'Dobrý deň, rád pomôžem. Čo potrebujete urobiť?', chips: WHAT_CHIPS },
+    detail: { key: 'detail', ask: () => 'Je ešte niečo dôležité, čo by majster mal vedieť? Napríklad stav, prístup do priestoru alebo vaše požiadavky.', chips: ['Nič ďalšie'] },
+    where: { key: 'where', ask: () => 'Kde to je? Stačí mestská časť alebo obec.' },
+    when: { key: 'when', ask: () => 'Kedy by vám to vyhovovalo? Môžete uviesť aj viac dní, termín potvrdí náš manažér.', chips: ['Čo najskôr', 'Tento týždeň', 'Budúci týždeň', 'Dohodneme sa'] },
+    name: { key: 'name', ask: () => 'Ako sa môžem k vám prihovoriť?' },
+    phone: { key: 'phone', ask: (a) => `Ďakujem, ${a.name}. Na aké číslo vám môže zavolať majster?` },
+    email: { key: 'email', ask: () => 'A e-mail? Pošleme vám naň zhrnutie objednávky.', chips: ['Bez e-mailu'] },
+  };
+  let cat: Category | null = null;
+  let flow: string[] = ['what'];
+  let picked = new Set<string>();
   let msgs: Msg[] = [];
   let answers: Record<string, string> = {};
   let stepIdx = 0;
@@ -416,9 +421,23 @@ const ba = TRADES[0];
 
   const chat = $('chat');
   const chatInput = $<HTMLInputElement>('chatin');
+  const curKey = () => flow[stepIdx];
 
+  function buildFlow() {
+    flow = ['what', ...(cat && cat.products.length ? ['products'] : []), ...(cat ? ['focus'] : []), 'detail', 'where', 'when', 'name', 'phone', 'email'];
+  }
+  function stepDef(key: string): Step {
+    if (key === 'products') return { key, ask: () => `Vyberte, čo vás zaujíma (môžete viac). Ceny sú orientačné.`, chips: [] };
+    if (key === 'focus') return { key, ask: () => cat!.focus.q, chips: cat!.focus.chips };
+    return BASE[key];
+  }
+
+  const productNames = () => cat ? cat.products.filter((p) => picked.has(p.id)).map((p) => p.name) : [];
   const summaryLines = () => [
-    'Čo: ' + answers.what + (answers.detail ? ' – ' + answers.detail : ''),
+    'Čo: ' + (cat ? cat.label : answers.what),
+    ...(productNames().length ? ['Produkty: ' + productNames().join('; ')] : []),
+    ...(answers.focus ? ['Upresnenie: ' + answers.focus] : []),
+    ...(answers.detail && answers.detail !== 'Nič ďalšie' ? ['Poznámka: ' + answers.detail] : []),
     'Kde: ' + answers.where,
     'Kedy: ' + answers.when,
     'Meno: ' + answers.name,
@@ -428,8 +447,45 @@ const ba = TRADES[0];
 
   function chipsFor(): string[] {
     if (phase === 'confirm') return ['Súhlasím a odoslať objednávku', 'Opraviť údaje'];
-    if (phase === 'ask') return STEPS_Q[stepIdx].chips || [];
+    if (phase === 'ask') return stepDef(curKey()).chips || [];
     return [];
+  }
+
+  function renderPicker(box: HTMLElement) {
+    const list = document.createElement('div');
+    list.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:100%;max-height:36vh;overflow:auto';
+    cat!.products.forEach((p) => {
+      const on = picked.has(p.id);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(on));
+      b.style.cssText = 'display:flex;gap:12px;align-items:flex-start;text-align:left;padding:10px 12px;cursor:pointer;font:inherit;border:1px solid ' + (on ? '#51ae4b' : '#d4dde2') + ';background:' + (on ? '#eef7ed' : '#fff') + ';color:#15202a';
+      const mark = document.createElement('span');
+      mark.style.cssText = 'flex:none;width:18px;height:18px;margin-top:2px;border:1px solid ' + (on ? '#51ae4b' : '#5b6b76') + ';background:' + (on ? '#51ae4b' : '#fff') + ';color:#0d1215;font-size:12px;line-height:16px;text-align:center';
+      mark.textContent = on ? '✓' : '';
+      const txt = document.createElement('span');
+      txt.style.cssText = 'display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.4';
+      const n = document.createElement('strong'); n.style.fontWeight = '600'; n.textContent = p.name;
+      const sub = document.createElement('span'); sub.style.cssText = 'color:#5b6b76;font-size:12px'; sub.textContent = p.sub;
+      const pr = document.createElement('span'); pr.style.cssText = 'color:#2f7a2b;font-size:12px;font-weight:600'; pr.textContent = p.price;
+      txt.append(n, sub, pr);
+      b.append(mark, txt);
+      b.addEventListener('click', () => { if (on) picked.delete(p.id); else picked.add(p.id); renderMsgs(); });
+      list.append(b);
+    });
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;width:100%';
+    const go = document.createElement('button');
+    go.type = 'button'; go.className = 'btn btn--pri'; go.style.cssText = 'min-height:40px;padding:0 18px;font-size:13px';
+    go.textContent = picked.size ? `Pokračovať (${picked.size})` : 'Pokračovať';
+    go.disabled = picked.size === 0; go.style.opacity = picked.size ? '1' : '0.5';
+    go.addEventListener('click', () => reply(productNames().join(', ')));
+    const skip = document.createElement('button');
+    skip.type = 'button'; skip.className = 'chip'; skip.style.cssText = 'min-height:40px;padding:0 14px;font-size:12px';
+    skip.textContent = 'Neviem, poraďte mi';
+    skip.addEventListener('click', () => { picked.clear(); reply('Neviem, poraďte mi'); });
+    row.append(go, skip);
+    box.append(list, row);
   }
 
   function renderMsgs() {
@@ -446,7 +502,10 @@ const ba = TRADES[0];
     }));
     box.scrollTop = box.scrollHeight;
     const chips = $('chat-chips');
-    chips.replaceChildren(...chipsFor().map((c) => {
+    chips.replaceChildren();
+    const picking = phase === 'ask' && curKey() === 'products' && !busy;
+    if (picking) renderPicker(chips);
+    else chips.append(...chipsFor().map((c) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip';
@@ -455,7 +514,7 @@ const ba = TRADES[0];
       b.addEventListener('click', () => reply(c));
       return b;
     }));
-    chips.hidden = busy || chipsFor().length === 0;
+    chips.hidden = busy || (!picking && chipsFor().length === 0);
     $('chat-actions').hidden = phase !== 'done';
     $<HTMLAnchorElement>('chat-wa').href = waUrl || 'https://wa.me/421948536398';
     chatInput.disabled = phase === 'done';
@@ -475,7 +534,7 @@ const ba = TRADES[0];
     }, reduce ? 0 : delay));
   }
 
-  async function askCurrent() { await say(STEPS_Q[stepIdx].ask(answers)); }
+  async function askCurrent() { await say(stepDef(curKey()).ask(answers)); }
 
   async function confirmStep() {
     phase = 'confirm';
@@ -490,6 +549,8 @@ const ba = TRADES[0];
     await say('Hotovo, objednávka ' + ref + ' je odoslaná.\n\n' + (answers.email ? 'Potvrdenie sme vám poslali na ' + answers.email + '. ' : '') + 'Náš tím dostal rovnaký súhrn. Ozveme sa do 4 hodín v pracovnom čase (Po–Pi 8:30–17:00), termín potvrdí manažér.\n\nFotky priestoru nám môžete poslať na WhatsApp.\n\n[UKÁŽKA: v ostrej verzii sa e-mail odošle tímu aj zákazníkovi a objednávka sa uloží do databázy.]', 900);
   }
 
+  function restart() { cat = null; picked = new Set(); flow = ['what']; answers = {}; stepIdx = 0; phase = 'ask'; waUrl = ''; }
+
   async function reply(raw: string) {
     const q = raw.trim();
     if (!q || busy || phase === 'done') return;
@@ -499,22 +560,29 @@ const ba = TRADES[0];
 
     if (phase === 'confirm') {
       if (/^(súhlas|ano|áno|odosl|ok|sedí|sedi)/i.test(q)) { await finish(); return; }
-      phase = 'ask'; stepIdx = 0; answers = {};
-      await say('Dobre, prejdime to ešte raz. ' + STEPS_Q[0].ask(answers));
+      restart();
+      await say('Dobre, prejdime to ešte raz. ' + BASE.what.ask(answers));
       return;
     }
 
+    const key = curKey();
+
     // otázka mimo scenára: odpovieme a vrátime sa k otázke
-    if (q.includes('?') && stepIdx > 0 && stepIdx < 4) {
+    if (q.includes('?') && key !== 'what') {
       await say(answer(q), 800);
       await askCurrent();
       return;
     }
 
-    const step = STEPS_Q[stepIdx];
-    answers[step.key] = step.key === 'email' && /^bez/i.test(q) ? '' : q;
+    if (key === 'products' && picked.size === 0 && !/^neviem/i.test(q)) {
+      // text namiesto výberu: berieme ako poznámku k výberu
+      answers.products = q;
+    } else {
+      answers[key] = key === 'email' && /^bez/i.test(q) ? '' : q;
+    }
+    if (key === 'what') { cat = detectCategory(q); buildFlow(); }
     stepIdx++;
-    if (stepIdx >= STEPS_Q.length) await confirmStep(); else await askCurrent();
+    if (stepIdx >= flow.length) await confirmStep(); else await askCurrent();
   }
 
   const setChat = (open: boolean) => {
@@ -526,6 +594,6 @@ const ba = TRADES[0];
   };
   $('chat-toggle').addEventListener('click', () => setChat(chat.hidden));
   $('chat-close').addEventListener('click', () => setChat(false));
-  $('chat-new').addEventListener('click', () => { msgs = []; answers = {}; stepIdx = 0; phase = 'ask'; waUrl = ''; askCurrent(); });
+  $('chat-new').addEventListener('click', () => { msgs = []; restart(); askCurrent(); });
   $<HTMLFormElement>('chat-form').addEventListener('submit', (e) => { e.preventDefault(); reply(chatInput.value); });
 </script>

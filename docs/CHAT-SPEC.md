@@ -16,6 +16,7 @@ Na webe je teraz **ukážka** rozhovoru (`src/pages/index.astro`, sekcia „Asis
 - Odpoveď tímu do 4 hodín v pracovnom čase (Po–Pi 8:30–17:00).
 
 ## Technický návrh (referenčná implementácia v repozitári)
+- `src/data/produkty.ts`: orientačný katalóg produktov a otázky podľa remesla (klimatizácia, elektro, voda, kúpeľňa, nábytok). Ceny doplniť podľa firmy.
 - `supabase/functions/chat/index.ts`: edge funkcia, ktorá volá Claude (tool `create_order`), ukladá do `leads` a posiela e-mail cez Resend. Tajomstvá: `ANTHROPIC_API_KEY`, `RESEND_API_KEY`, `TEAM_EMAIL`, `MAIL_FROM`.
 - `supabase/migrations/0002_chat_orders.sql`: doplnenie tabuľky `leads` (kanál, zhrnutie, rozhovor, stav odoslania e-mailov).
 - Prepojenie vo fronte: nahradiť funkciu `reply()` v `index.astro` volaním funkcie (posiela históriu správ, dostane odpoveď a prípadne `order`).
