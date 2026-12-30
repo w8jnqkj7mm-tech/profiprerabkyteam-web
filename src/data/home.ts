@@ -12,7 +12,7 @@ export const TRADES = [
   },
   {
     name: 'Elektrikár', brand: 'Pán Elektrikár', accent: '#E51E25', ink: 'var(--elek)',
-    logo: '/logos/pan-elektrikar-lockup-negativ.svg', href: '/elektrikar',
+    logo: '/logos/pan-elektrikar-lockup-pozitiv.svg', href: '/elektrikar',
     tagline: 'Nové rozvody, rozvádzače a svetlo, ktoré dáva zmysel.',
     tasks: ['Kompletné rozvody a výmena hliníka', 'Rozvádzače a istenie', 'Osvetlenie a ovládanie', 'Montáž a predaj klimatizácií', 'Odborná prehliadka a skúška'],
     guarantee: 'Rozvody fotografujeme pred zakrytím, aby ste vedeli, kde čo vedie. Na požiadanie dodáme odbornú prehliadku a skúšku (revíziu).',
@@ -21,7 +21,7 @@ export const TRADES = [
   },
   {
     name: 'Vodár', brand: 'Pán Vodár', accent: '#4562AD', ink: 'var(--vod)',
-    logo: '/logos/pan-vodar-lockup-negativ.svg', href: '/vodar',
+    logo: '/logos/pan-vodar-lockup-pozitiv.svg', href: '/vodar',
     tagline: 'Voda, odpady a kúpeľňa bez prekvapení za obkladom.',
     tasks: ['Rozvody vody a kanalizácie', 'Kúpeľne a WC na kľúč', 'Prerábka jadra a stúpačiek', 'Podlahové kúrenie', 'Napojenie spotrebičov'],
     guarantee: 'Rozvody plánujeme spolu s elektrikárom a nábytkom, aby sa nič nekrížilo.',
