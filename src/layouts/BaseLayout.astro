@@ -33,6 +33,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
 
+    <slot name="head" />
     <link rel="icon" type="image/svg+xml" href="/logos/pan-elektrikar-head-negativ.svg" />
   </head>
   <body>
