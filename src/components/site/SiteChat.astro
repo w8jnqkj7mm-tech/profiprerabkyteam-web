@@ -1,0 +1,252 @@
+---
+const waIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.5-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.9-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.5.3 0 .1 0 .7-.2 1.3z"></path></svg>';
+const phoneIcon = (size: number) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>`;
+---
+
+<!-- ASISTENT -->
+<div style="position:fixed;right:max(16px, env(safe-area-inset-right, 0px));bottom:max(16px, env(safe-area-inset-bottom, 0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+  <div id="chat" role="dialog" aria-label="S čím pomôžeme?" hidden class="panel" style="width:min(340px, calc(100vw - 32px));border-top:3px solid var(--green);box-shadow:0 12px 32px rgba(21,32,42,0.18)">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)">
+      <span style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--ink-muted)">ASISTENT · UKÁŽKA</span>
+      <button type="button" id="chat-close" aria-label="Zavrieť" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:var(--ink-muted);cursor:pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div id="chat-msgs" style="padding:16px;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px"></div>
+    <div id="chat-chips" style="display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px"></div>
+    <div id="chat-actions" hidden style="display:flex;flex-direction:column;gap:8px;padding:0 16px 14px">
+      <a id="chat-wa" href="https://wa.me/421948536398" class="btn btn--pri" style="justify-content:center;min-height:46px;padding:0 18px"><Fragment set:html={waIcon} /> Pokračovať cez WhatsApp</a>
+      <button type="button" id="chat-new" class="more" style="justify-content:center;align-self:center;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;margin-top:4px">Nový rozhovor</button>
+    </div>
+    <form id="chat-form" style="display:flex;gap:8px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)">
+      <label for="chatin" class="sr-only">Napíšte správu asistentovi</label>
+      <input id="chatin" type="text" autocomplete="off" placeholder="Napíšte, s čím potrebujete pomôcť…" style="flex:1;min-width:0;min-height:44px;padding:0 14px;background:var(--paper);border:1px solid var(--line);border-radius:999px;color:var(--ink);font:400 14px Montserrat,sans-serif" />
+      <button type="submit" aria-label="Odoslať správu" style="width:44px;height:44px;flex:none;border-radius:50%;background:var(--green);color:#0d1215;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+      </button>
+    </form>
+    <div style="border-top:1px solid var(--line);padding:12px 16px">
+      <a href="tel:+421948536398" style="display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:600"><Fragment set:html={phoneIcon(16)} /> Radšej voláte? +421 948 536 398</a>
+      <span style="display:block;font-size:11px;line-height:1.5;color:var(--ink-muted)">Po–Pi 8:30–17:00 · odpovedáme do 4 hodín v pracovnom čase</span>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:10px">
+    <a href="tel:+421948536398" class="btn" aria-label="Zavolajte nám na +421 948 536 398" style="width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:var(--paper);border-color:var(--line);color:var(--ink);box-shadow:0 6px 18px rgba(21,32,42,0.16)"><Fragment set:html={phoneIcon(22)} /></a>
+    <button type="button" class="btn btn--pri" id="chat-toggle" aria-expanded="false" style="min-height:56px;padding:0 22px;border:0;box-shadow:0 6px 18px rgba(21,32,42,0.16)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.3-.6L3 21l1.8-5.2A8.3 8.3 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"></path></svg>
+      <span id="chat-toggle-label">S čím pomôžeme?</span>
+    </button>
+  </div>
+</div>
+
+
+<script>
+  import { answer } from '../../data/home';
+  import { WHAT_CHIPS, detectCategory } from '../../data/produkty';
+  import type { Category } from '../../data/produkty';
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Asistent: UKÁŽKA rozhovoru. Ukazuje, ako sa bude pýtať a čo vznikne. Nič sa neodosiela.
+  // Ostrú verziu (AI, ukladanie, e-mail, WhatsApp) doplní agentúra podľa docs/CHAT-SPEC.md.
+  type Msg = { who: 'bot' | 'me'; text: string };
+  type Step = { key: string; ask: (a: Record<string, string>) => string; chips?: string[] };
+  const BASE: Record<string, Step> = {
+    what: { key: 'what', ask: () => 'Dobrý deň, rád pomôžem. Čo potrebujete urobiť?', chips: WHAT_CHIPS },
+    detail: { key: 'detail', ask: () => 'Je ešte niečo dôležité, čo by majster mal vedieť? Napríklad stav, prístup do priestoru alebo vaše požiadavky.', chips: ['Nič ďalšie'] },
+    where: { key: 'where', ask: () => 'Kde to je? Stačí mestská časť alebo obec.' },
+    when: { key: 'when', ask: () => 'Kedy by vám to vyhovovalo? Môžete uviesť aj viac dní, termín potvrdí náš manažér.', chips: ['Čo najskôr', 'Tento týždeň', 'Budúci týždeň', 'Dohodneme sa'] },
+    name: { key: 'name', ask: () => 'Ako sa môžem k vám prihovoriť?' },
+    phone: { key: 'phone', ask: (a) => `Ďakujem, ${a.name}. Na aké číslo vám môže zavolať majster?` },
+    email: { key: 'email', ask: () => 'A e-mail? Pošleme vám naň zhrnutie objednávky.', chips: ['Bez e-mailu'] },
+  };
+  let cat: Category | null = null;
+  let flow: string[] = ['what'];
+  let picked = new Set<string>();
+  let msgs: Msg[] = [];
+  let answers: Record<string, string> = {};
+  let stepIdx = 0;
+  let phase: 'ask' | 'confirm' | 'done' = 'ask';
+  let waUrl = '';
+  let busy = false;
+
+  const chat = $('chat');
+  const chatInput = $<HTMLInputElement>('chatin');
+  const curKey = () => flow[stepIdx];
+
+  function buildFlow() {
+    flow = ['what', ...(cat && cat.products.length ? ['products'] : []), ...(cat ? ['focus'] : []), 'detail', 'where', 'when', 'name', 'phone', 'email'];
+  }
+  function stepDef(key: string): Step {
+    if (key === 'products') return { key, ask: () => `Vyberte, čo vás zaujíma (môžete viac). Ceny sú orientačné.`, chips: [] };
+    if (key === 'focus') return { key, ask: () => cat!.focus.q, chips: cat!.focus.chips };
+    return BASE[key];
+  }
+
+  const productNames = () => cat ? cat.products.filter((p) => picked.has(p.id)).map((p) => p.name) : [];
+  const summaryLines = () => [
+    'Čo: ' + (cat ? cat.label : answers.what),
+    ...(productNames().length ? ['Produkty: ' + productNames().join('; ')] : []),
+    ...(answers.focus ? ['Upresnenie: ' + answers.focus] : []),
+    ...(answers.detail && answers.detail !== 'Nič ďalšie' ? ['Poznámka: ' + answers.detail] : []),
+    'Kde: ' + answers.where,
+    'Kedy: ' + answers.when,
+    'Meno: ' + answers.name,
+    'Telefón: ' + answers.phone,
+    'E-mail: ' + (answers.email || 'neuvedený'),
+  ];
+
+  function chipsFor(): string[] {
+    if (phase === 'confirm') return ['Súhlasím a odoslať objednávku', 'Opraviť údaje'];
+    if (phase === 'ask') return stepDef(curKey()).chips || [];
+    return [];
+  }
+
+  function renderPicker(box: HTMLElement) {
+    const list = document.createElement('div');
+    list.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:100%;max-height:36vh;overflow:auto';
+    cat!.products.forEach((p) => {
+      const on = picked.has(p.id);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(on));
+      b.style.cssText = 'display:flex;gap:12px;align-items:flex-start;text-align:left;padding:10px 12px;cursor:pointer;font:inherit;border:1px solid ' + (on ? '#51ae4b' : '#d4dde2') + ';background:' + (on ? '#eef7ed' : '#fff') + ';color:#15202a';
+      const mark = document.createElement('span');
+      mark.style.cssText = 'flex:none;width:18px;height:18px;margin-top:2px;border:1px solid ' + (on ? '#51ae4b' : '#5b6b76') + ';background:' + (on ? '#51ae4b' : '#fff') + ';color:#0d1215;font-size:12px;line-height:16px;text-align:center';
+      mark.textContent = on ? '✓' : '';
+      const txt = document.createElement('span');
+      txt.style.cssText = 'display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.4';
+      const n = document.createElement('strong'); n.style.fontWeight = '600'; n.textContent = p.name;
+      const sub = document.createElement('span'); sub.style.cssText = 'color:#5b6b76;font-size:12px'; sub.textContent = p.sub;
+      const pr = document.createElement('span'); pr.style.cssText = 'color:#2f7a2b;font-size:12px;font-weight:600'; pr.textContent = p.price;
+      txt.append(n, sub, pr);
+      b.append(mark, txt);
+      b.addEventListener('click', () => { if (on) picked.delete(p.id); else picked.add(p.id); renderMsgs(); });
+      list.append(b);
+    });
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;width:100%';
+    const go = document.createElement('button');
+    go.type = 'button'; go.className = 'btn btn--pri'; go.style.cssText = 'min-height:40px;padding:0 18px;font-size:13px';
+    go.textContent = picked.size ? `Pokračovať (${picked.size})` : 'Pokračovať';
+    go.disabled = picked.size === 0; go.style.opacity = picked.size ? '1' : '0.5';
+    go.addEventListener('click', () => reply(productNames().join(', ')));
+    const skip = document.createElement('button');
+    skip.type = 'button'; skip.className = 'chip'; skip.style.cssText = 'min-height:40px;padding:0 14px;font-size:12px';
+    skip.textContent = 'Neviem, poraďte mi';
+    skip.addEventListener('click', () => { picked.clear(); reply('Neviem, poraďte mi'); });
+    row.append(go, skip);
+    box.append(list, row);
+  }
+
+  function renderMsgs() {
+    const box = $('chat-msgs');
+    box.replaceChildren(...msgs.map((m) => {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;justify-content:' + (m.who === 'me' ? 'flex-end' : 'flex-start');
+      const b = document.createElement('div');
+      b.style.cssText = (m.who === 'me' ? 'max-width:84%;background:#51ae4b;color:#0d1215;' : 'max-width:88%;background:#eef2f4;color:#15202a;')
+        + 'padding:10px 14px;font-size:14px;line-height:1.55;white-space:pre-wrap';
+      b.textContent = m.text;
+      wrap.append(b);
+      return wrap;
+    }));
+    box.scrollTop = box.scrollHeight;
+    const chips = $('chat-chips');
+    chips.replaceChildren();
+    const picking = phase === 'ask' && curKey() === 'products' && !busy;
+    if (picking) renderPicker(chips);
+    else chips.append(...chipsFor().map((c) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.style.cssText = 'min-height:36px;padding:0 14px;font-size:12px';
+      b.textContent = c;
+      b.addEventListener('click', () => reply(c));
+      return b;
+    }));
+    chips.hidden = busy || (!picking && chipsFor().length === 0);
+    $('chat-actions').hidden = phase !== 'done';
+    $<HTMLAnchorElement>('chat-wa').href = waUrl || 'https://wa.me/421948536398';
+    chatInput.disabled = phase === 'done';
+    chatInput.placeholder = phase === 'done' ? 'Objednávka je odoslaná (ukážka)' : phase === 'confirm' ? 'Napíšte, čo opraviť…' : 'Napíšte odpoveď…';
+  }
+
+  function say(text: string, delay = 650): Promise<void> {
+    busy = true;
+    msgs.push({ who: 'bot', text: '…' });
+    renderMsgs();
+    return new Promise((res) => setTimeout(() => {
+      msgs = msgs.filter((m) => m.text !== '…');
+      msgs.push({ who: 'bot', text });
+      busy = false;
+      renderMsgs();
+      res();
+    }, reduce ? 0 : delay));
+  }
+
+  async function askCurrent() { await say(stepDef(curKey()).ask(answers)); }
+
+  async function confirmStep() {
+    phase = 'confirm';
+    await say('Skontrolujme to:\n\n' + summaryLines().join('\n') + '\n\nOdoslaním súhlasíte so spracovaním osobných údajov na vybavenie dopytu (Ochrana osobných údajov: /gdpr). Ak je všetko v poriadku, odošlem objednávku.', 900);
+  }
+
+  async function finish() {
+    phase = 'done';
+    const ref = 'PPT-' + Math.floor(1000 + Math.random() * 9000);
+    const text = 'Dobrý deň, posielam dopyt ' + ref + ' z webu.\n\n' + summaryLines().join('\n');
+    waUrl = 'https://wa.me/421948536398?text=' + encodeURIComponent(text);
+    await say('Hotovo, objednávka ' + ref + ' je odoslaná.\n\n' + (answers.email ? 'Potvrdenie sme vám poslali na ' + answers.email + '. ' : '') + 'Náš tím dostal rovnaký súhrn. Ozveme sa do 4 hodín v pracovnom čase (Po–Pi 8:30–17:00), termín potvrdí manažér.\n\nFotky priestoru nám môžete poslať na WhatsApp.\n\n[UKÁŽKA: v ostrej verzii sa e-mail odošle tímu aj zákazníkovi a objednávka sa uloží do databázy.]', 900);
+  }
+
+  function restart() { cat = null; picked = new Set(); flow = ['what']; answers = {}; stepIdx = 0; phase = 'ask'; waUrl = ''; }
+
+  async function reply(raw: string) {
+    const q = raw.trim();
+    if (!q || busy || phase === 'done') return;
+    msgs.push({ who: 'me', text: q });
+    chatInput.value = '';
+    renderMsgs();
+
+    if (phase === 'confirm') {
+      if (/^(súhlas|ano|áno|odosl|ok|sedí|sedi)/i.test(q)) { await finish(); return; }
+      restart();
+      await say('Dobre, prejdime to ešte raz. ' + BASE.what.ask(answers));
+      return;
+    }
+
+    const key = curKey();
+
+    // otázka mimo scenára: odpovieme a vrátime sa k otázke
+    if (q.includes('?') && key !== 'what') {
+      await say(answer(q), 800);
+      await askCurrent();
+      return;
+    }
+
+    if (key === 'products' && picked.size === 0 && !/^neviem/i.test(q)) {
+      // text namiesto výberu: berieme ako poznámku k výberu
+      answers.products = q;
+    } else {
+      answers[key] = key === 'email' && /^bez/i.test(q) ? '' : q;
+    }
+    if (key === 'what') { cat = detectCategory(q); buildFlow(); }
+    stepIdx++;
+    if (stepIdx >= flow.length) await confirmStep(); else await askCurrent();
+  }
+
+  const setChat = (open: boolean) => {
+    chat.hidden = !open;
+    $('chat-toggle').setAttribute('aria-expanded', String(open));
+    $('chat-toggle-label').textContent = open ? 'Zavrieť' : 'S čím pomôžeme?';
+    if (open && msgs.length === 0) askCurrent();
+    if (open && phase !== 'done') chatInput.focus();
+  };
+  $('chat-toggle').addEventListener('click', () => setChat(chat.hidden));
+  $('chat-close').addEventListener('click', () => setChat(false));
+  $('chat-new').addEventListener('click', () => { msgs = []; restart(); askCurrent(); });
+  $<HTMLFormElement>('chat-form').addEventListener('submit', (e) => { e.preventDefault(); reply(chatInput.value); });
+</script>
