@@ -309,23 +309,9 @@ const ba = TRADES[0];
     <div id="chat-chips" style="display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px">
       {CHIPS.map((c) => <button type="button" class="chip chat-chip" style="min-height:36px;padding:0 14px;font-size:12px">{c}</button>)}
     </div>
-    <div id="chat-cal" hidden style="padding:0 16px 14px">
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px">
-        <span style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--ink-muted)">VYBERTE TERMÍN</span>
-        <span style="font-size:11px;color:var(--ink-muted)">aj viac dní</span>
-      </div>
-      <div id="cal-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px"></div>
-      <div id="cal-slots" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px"></div>
-      <p style="margin:12px 0 0;font-size:11px;line-height:1.6;color:var(--ink-muted);background:var(--paper-alt);border-left:2px solid var(--green);padding:10px 12px">Termín potvrdí manažér, až potom je objednávka záväzná. Voľné dni sú orientačné. [UKÁŽKOVÁ DOSTUPNOSŤ — naživo sa načíta z kalendára tímu]</p>
-      <p id="cal-summary" hidden style="margin:10px 0 0;font-size:13px;line-height:1.5"></p>
-    </div>
     <div id="chat-actions" hidden style="display:flex;flex-direction:column;gap:8px;padding:0 16px 14px">
-      <button type="button" class="btn btn--sec" id="cal-toggle" style="justify-content:center;min-height:46px;padding:0 18px">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
-        <span id="cal-toggle-label">Vybrať termín</span>
-      </button>
       <a id="chat-wa" href="https://wa.me/421948536398" class="btn btn--pri" style="justify-content:center;min-height:46px;padding:0 18px"><Fragment set:html={waIcon} /> Pokračovať cez WhatsApp</a>
-      <a href="#dopyt" id="chat-to-form" class="more" style="justify-content:center;align-self:center">Vyplniť formulár dopytu</a>
+      <button type="button" id="chat-new" class="more" style="justify-content:center;align-self:center;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;margin-top:4px">Nový rozhovor</button>
     </div>
     <form id="chat-form" style="display:flex;gap:8px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)">
       <label for="chatin" class="sr-only">Napíšte správu asistentovi</label>
@@ -410,21 +396,17 @@ const ba = TRADES[0];
     $('lead-sent').hidden = false;
   });
 
-  // Asistent
+  // Asistent: skutočný rozhovor s AI cez edge funkciu, ktorá na konci vytvorí objednávku
+  const CHAT_URL = 'https://oyppsauicdayojgdyldc.supabase.co/functions/v1/chat';
   type Msg = { who: 'bot' | 'me'; text: string };
-  const msgs: Msg[] = [{ who: 'bot', text: 'Dobrý deň. Som automatický asistent Profi Prerábky Team. Napíšte mi, s čím potrebujete pomôcť, alebo si vyberte z možností nižšie.' }];
-  const pickedDays: string[] = [];
-  const pickedSlots: string[] = [];
-  let calOpen = false;
+  const GREETING = 'Dobrý deň. Som asistent Profi Prerábky Team. Napíšte, s čím potrebujete pomôcť, a spolu pripravíme objednávku. Alebo si vyberte z možností nižšie.';
+  let msgs: Msg[] = [{ who: 'bot', text: GREETING }];
+  let waUrl = '';
+  let busy = false;
+  let done = false;
 
   const chat = $('chat');
   const chatInput = $<HTMLInputElement>('chatin');
-
-  const pad = (n: number) => (n < 10 ? '0' + n : '' + n);
-  const dayText = () => pickedDays.slice().sort().map((k) => {
-    const p = k.split('-');
-    return Number(p[2]) + '. ' + Number(p[1]) + '.';
-  }).join(', ');
 
   function renderMsgs() {
     const box = $('chat-msgs');
@@ -432,114 +414,61 @@ const ba = TRADES[0];
       const wrap = document.createElement('div');
       wrap.style.cssText = 'display:flex;justify-content:' + (m.who === 'me' ? 'flex-end' : 'flex-start');
       const b = document.createElement('div');
-      b.style.cssText = m.who === 'me'
-        ? 'max-width:84%;padding:10px 14px;background:#51ae4b;color:#0d1215;font-size:14px;line-height:1.5'
-        : 'max-width:88%;padding:10px 14px;background:#eef2f4;color:#15202a;font-size:14px;line-height:1.55';
+      b.style.cssText = (m.who === 'me'
+        ? 'max-width:84%;background:#51ae4b;color:#0d1215;'
+        : 'max-width:88%;background:#eef2f4;color:#15202a;')
+        + 'padding:10px 14px;font-size:14px;line-height:1.55;white-space:pre-wrap';
       b.textContent = m.text;
       wrap.append(b);
       return wrap;
     }));
     box.scrollTop = box.scrollHeight;
     $('chat-chips').hidden = msgs.length > 1;
-    $('chat-actions').hidden = msgs.length < 3;
-    updateWa();
+    $('chat-actions').hidden = !done;
+    $<HTMLAnchorElement>('chat-wa').href = waUrl || 'https://wa.me/421948536398';
+    chatInput.disabled = busy || done;
+    chatInput.placeholder = done ? 'Objednávka je odoslaná' : 'Napíšte, s čím potrebujete pomôcť…';
   }
 
-  function updateWa() {
-    const lastMine = msgs.filter((m) => m.who === 'me').slice(-1)[0];
-    const days = dayText();
-    const text = 'Dobrý deň, píšem z webu. ' + (lastMine ? lastMine.text : 'Potrebujem poradiť.')
-      + (pickedDays.length ? ' Termín by mi vyhovoval: ' + days + (pickedSlots.length ? ' (' + pickedSlots.join(', ') + ')' : '') + '.' : '');
-    $<HTMLAnchorElement>('chat-wa').href = 'https://wa.me/421948536398?text=' + encodeURIComponent(text);
-    const summary = $('cal-summary');
-    summary.hidden = !(pickedDays.length || pickedSlots.length);
-    summary.textContent = 'Vybrané: ' + (days || '—') + (pickedSlots.length ? ' · ' + pickedSlots.join(', ') : '');
-  }
-
-  function ask(text: string) {
+  async function ask(text: string) {
     const q = text.trim();
-    if (!q) return;
-    msgs.push({ who: 'me', text: q }, { who: 'bot', text: answer(q) });
+    if (!q || busy || done) return;
+    msgs.push({ who: 'me', text: q });
     chatInput.value = '';
+    busy = true;
+    msgs.push({ who: 'bot', text: '…' });
     renderMsgs();
-  }
-
-  const calBase = 'font-family:Montserrat,sans-serif;min-height:34px;padding:0;font-size:12px;font-weight:600;cursor:pointer;border:1px solid ';
-  function renderCal() {
-    const grid = $('cal-grid');
-    const now = new Date();
-    const first = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    const lead = (first.getDay() + 6) % 7;
-    const nodes: HTMLElement[] = ['Po', 'Ut', 'St', 'Št', 'Pi', 'So', 'Ne'].map((h) => {
-      const s = document.createElement('span');
-      s.style.cssText = 'text-align:center;font-size:10px;color:#5b6b76;padding:2px 0';
-      s.textContent = h;
-      return s;
-    });
-    for (let i = 0; i < lead; i++) nodes.push(document.createElement('span'));
-    for (let i = 0; i < 28; i++) {
-      const d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + i);
-      const key = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-      const wd = d.getDay();
-      const busy = wd === 0 || wd === 6 || d.getDate() % 7 === 3;
-      const on = pickedDays.includes(key);
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = String(d.getDate());
-      b.setAttribute('aria-label', d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + (busy ? '— obsadené' : '— voľné'));
-      if (busy) {
-        b.disabled = true;
-        b.style.cssText = calBase + 'transparent;background:transparent;color:#aab6be;cursor:not-allowed;text-decoration:line-through';
-      } else {
-        b.setAttribute('aria-pressed', String(on));
-        b.style.cssText = on
-          ? calBase + '#51ae4b;background:#51ae4b;color:#0d1215'
-          : calBase + '#d4dde2;background:#fff;color:#15202a';
-        b.addEventListener('click', () => {
-          const idx = pickedDays.indexOf(key);
-          if (idx >= 0) pickedDays.splice(idx, 1); else pickedDays.push(key);
-          renderCal();
-          updateWa();
-        });
-      }
-      nodes.push(b);
+    const history = msgs.filter((m) => m.text !== '…').slice(1).map((m) => ({ role: m.who === 'me' ? 'user' : 'assistant', content: m.text }));
+    let reply = '';
+    try {
+      const r = await fetch(CHAT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }) });
+      if (!r.ok) throw new Error(String(r.status));
+      const data = await r.json();
+      reply = data.reply || '';
+      if (data.order) { done = true; waUrl = data.order.wa_url || ''; }
+    } catch {
+      reply = answer(q) + '\n\nAsistent je momentálne mimo prevádzky. Napíšte nám na WhatsApp alebo zavolajte na +421 948 536 398.';
+      waUrl = 'https://wa.me/421948536398?text=' + encodeURIComponent('Dobrý deň, píšem z webu. ' + q);
+      done = true;
     }
-    grid.replaceChildren(...nodes);
-
-    $('cal-slots').replaceChildren(...['Doobeda 8:00–12:00', 'Poobede 12:00–17:00', 'Kedykoľvek'].map((label) => {
-      const on = pickedSlots.includes(label);
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = label;
-      b.setAttribute('aria-pressed', String(on));
-      b.style.cssText = 'font-family:Montserrat,sans-serif;min-height:34px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid '
-        + (on ? '#51ae4b;background:#51ae4b;color:#0d1215' : '#d4dde2;background:#fff;color:#33424d');
-      b.addEventListener('click', () => {
-        const idx = pickedSlots.indexOf(label);
-        if (idx >= 0) pickedSlots.splice(idx, 1); else pickedSlots.push(label);
-        renderCal();
-        updateWa();
-      });
-      return b;
-    }));
+    msgs = msgs.filter((m) => m.text !== '…');
+    msgs.push({ who: 'bot', text: reply });
+    busy = false;
+    renderMsgs();
+    if (!done) chatInput.focus();
   }
 
   const setChat = (open: boolean) => {
     chat.hidden = !open;
     $('chat-toggle').setAttribute('aria-expanded', String(open));
     $('chat-toggle-label').textContent = open ? 'Zavrieť' : 'S čím pomôžeme?';
+    if (open && !done) chatInput.focus();
   };
   $('chat-toggle').addEventListener('click', () => setChat(chat.hidden));
   $('chat-close').addEventListener('click', () => setChat(false));
-  $('chat-to-form').addEventListener('click', () => setChat(false));
+  $('chat-new').addEventListener('click', () => { msgs = [{ who: 'bot', text: GREETING }]; done = false; waUrl = ''; renderMsgs(); chatInput.focus(); });
   document.querySelectorAll<HTMLButtonElement>('.chat-chip').forEach((c) => c.addEventListener('click', () => ask(c.textContent || '')));
   $<HTMLFormElement>('chat-form').addEventListener('submit', (e) => { e.preventDefault(); ask(chatInput.value); });
-  $('cal-toggle').addEventListener('click', () => {
-    calOpen = !calOpen;
-    $('chat-cal').hidden = !calOpen;
-    $('cal-toggle-label').textContent = calOpen ? 'Skryť kalendár' : 'Vybrať termín';
-    if (calOpen) renderCal();
-  });
 
   renderMsgs();
 </script>
