@@ -10,7 +10,7 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 
 <section class="sub-wrap" style="padding-block:clamp(56px,7vw,96px) clamp(32px,4vw,48px)">
   <nav class="crumbs" aria-label="Omrvinky"><a href="/">Úvod</a> · Realizácie</nav>
-  <h1 class="sub-h1">Realizácie.<br /><span class="dline" style={`color:${BRAND}`}>Pred a po, bez prikrášľovania.</span></h1>
+  <h1 class="sub-h1">Realizácie.<br /><span class="dline" style={`color:var(--green-t)`}>Pred a po, bez prikrášľovania.</span></h1>
   <p class="sub-lead">Fotky zverejňujeme so súhlasom klientov. Bez mien a bez adries — uvádzame len typ práce a mestskú časť.</p>
 
   <div role="group" aria-label="Filter realizácií" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:36px">
@@ -18,13 +18,13 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       <button type="button" class:list={['tab', 'chip', 'pill-tab', { on: i === 0 }]} data-cat={f.cat ?? ''} aria-pressed={i === 0 ? 'true' : 'false'} style="min-height:44px;padding:0 20px;font-size:13px;font-weight:600;border-radius:999px">{f.label}</button>
     ))}
   </div>
-  <p id="real-count" style="margin:18px 0 0;font-size:13px;color:rgba(238,240,243,0.5)">Zobrazených {PROJECTS.length} z {PROJECTS.length} realizácií</p>
+  <p id="real-count" style="margin:18px 0 0;font-size:13px;color:var(--ink-muted)">Zobrazených {PROJECTS.length} z {PROJECTS.length} realizácií</p>
 </section>
 
 <section class="sub-wrap" style="padding-bottom:clamp(64px,8vw,104px)">
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:24px">
     {PROJECTS.map((p) => (
-      <article class="panel card real-card" data-cat={p.cat} style="border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
+      <article class="panel card real-card" data-cat={p.cat} style="border-radius:0;overflow:hidden;display:flex;flex-direction:column">
         <div style="position:relative;height:260px;overflow:hidden;display:flex;background:#1a1918">
           {p.before ? (
             <Fragment>
@@ -39,11 +39,11 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
         <div style="padding:26px;display:flex;flex-direction:column;gap:12px;flex:1">
           <span style={`font-size:11px;font-weight:600;letter-spacing:0.2em;color:${p.ink}`}>{p.tag}</span>
           <h2 style="margin:0;font-size:20px;font-weight:600;line-height:1.25">{p.title}</h2>
-          <p style="margin:0;font-size:14px;line-height:1.65;color:rgba(238,240,243,0.68)">{p.text}</p>
+          <p style="margin:0;font-size:14px;line-height:1.65;color:var(--ink-soft)">{p.text}</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
-            {p.crew.map((c) => <span style={`font-size:11px;font-weight:600;letter-spacing:0.06em;padding:5px 9px;color:#EEF0F3;background:${CREW[c].bg}`}>{CREW[c].name}</span>)}
+            {p.crew.map((c) => <span style={`font-size:11px;font-weight:600;letter-spacing:0.06em;padding:5px 9px;color:var(--ink);background:${CREW[c].bg}`}>{CREW[c].name}</span>)}
           </div>
-          <div style="margin-top:auto;padding-top:16px;border-top:1px solid rgba(238,240,243,0.1);font-size:12px;letter-spacing:0.06em;color:rgba(238,240,243,0.5)">{p.place}</div>
+          <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:12px;letter-spacing:0.06em;color:var(--ink-muted)">{p.place}</div>
         </div>
       </article>
     ))}
@@ -53,8 +53,8 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 <section class="light-band" style="padding:clamp(64px,8vw,104px) 0">
   <div class="sub-wrap">
     <p class="kicker" style="margin:0 0 18px;color:#2F4858">HODNOTENIA</p>
-    <h2 style="margin:0 0 40px;font-weight:600;font-size:clamp(28px,3.8vw,48px);letter-spacing:-0.02em;line-height:1.1;color:#0D1215">Čo o nás píšu <span class="dline">na Google.</span></h2>
-    <div style="background:linear-gradient(180deg,#ffffff 0%,#f3f7f9 100%);border-radius:16px;box-shadow:0 18px 40px rgba(26,45,56,0.14);border:1px dashed rgba(13,18,21,0.25);padding:48px;text-align:center">
+    <h2 style="margin:0 0 40px;font-weight:600;font-size:clamp(28px,3.8vw,48px);letter-spacing:-0.02em;line-height:1.1;color:var(--ink)">Čo o nás píšu <span class="dline">na Google.</span></h2>
+    <div style="background:var(--paper);border-radius:0;border:1px dashed var(--line);padding:48px;text-align:center">
       <p style="margin:0 0 10px;font-size:12px;letter-spacing:0.2em;color:#5a6b77">[WIDGET GOOGLE RECENZIÍ]</p>
       <p style="margin:0 auto;font-size:14px;line-height:1.7;color:#2F4858;max-width:560px">Načítané cez Google Places API pre všetky štyri firmy — hodnotenie, počet recenzií a odkaz na profil. Recenzie sa neprepisujú ručne.</p>
     </div>
@@ -62,10 +62,10 @@ const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 </section>
 
 <section class="sub-wrap" style="padding-block:clamp(64px,8vw,104px)">
-  <div class="panel" style={`border-radius:16px;border-left:3px solid ${BRAND};padding:clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between`}>
+  <div class="panel" style={`border-radius:0;border-left:3px solid ${BRAND};padding:clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between`}>
     <div>
-      <h2 style="margin:0;font-weight:600;font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.02em;line-height:1.1">Chcete podobnú <span class="dline" style={`color:${BRAND}`}>u vás?</span></h2>
-      <p style="margin:16px 0 0;font-size:15px;line-height:1.7;color:rgba(238,240,243,0.7);max-width:480px">Dohodneme obhliadku a pripravíme cenovú ponuku podľa skutočného stavu.</p>
+      <h2 style="margin:0;font-weight:600;font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.02em;line-height:1.1">Chcete podobnú <span class="dline" style={`color:var(--green-t)`}>u vás?</span></h2>
+      <p style="margin:16px 0 0;font-size:15px;line-height:1.7;color:var(--ink-soft);max-width:480px">Dohodneme obhliadku a pripravíme cenovú ponuku podľa skutočného stavu.</p>
     </div>
     <a href="/#dopyt" class="btn" style={`min-height:54px;padding:0 30px;background:${BRAND};color:#0D1215;font-weight:700;font-size:14px;letter-spacing:0.06em`}>Nezáväzný dopyt <Fragment set:html={arrow} /></a>
   </div>

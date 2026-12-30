@@ -2,8 +2,8 @@ export const BRAND = '#51AE4B';
 
 export const TRADES = [
   {
-    name: 'Prerábky', brand: 'Profi Prerábky', accent: BRAND, ink: BRAND,
-    logo: '/logos/profi-prerabky-negativ.svg', href: '/prerabky',
+    name: 'Prerábky', brand: 'Profi Prerábky', accent: BRAND, ink: 'var(--green-t)',
+    logo: '/logos/profi-prerabky-pozitiv.svg', href: '/prerabky',
     tagline: 'Stavebná časť od búrania po finálne povrchy.',
     tasks: ['Búracie práce a odvoz sutiny', 'Murovanie a sadrokartón', 'Omietky, stierky a maľby', 'Obklady a dlažby', 'Podlahy a prechodové lišty'],
     guarantee: 'Za celý projekt zodpovedá jeden z dvojice Števo Fuzy alebo Jakub Kleberc — rieši poradie remesiel, materiál aj termíny.',
@@ -11,7 +11,7 @@ export const TRADES = [
     before: '/foto/ruzinov-kuchyna-obyvacka/02.jpg', after: '/foto/ruzinov-kuchyna-obyvacka/01.jpg',
   },
   {
-    name: 'Elektrikár', brand: 'Pán Elektrikár', accent: '#E51E25', ink: '#FF6B70',
+    name: 'Elektrikár', brand: 'Pán Elektrikár', accent: '#E51E25', ink: 'var(--elek)',
     logo: '/logos/pan-elektrikar-lockup-negativ.svg', href: '/elektrikar',
     tagline: 'Nové rozvody, rozvádzače a svetlo, ktoré dáva zmysel.',
     tasks: ['Kompletné rozvody a výmena hliníka', 'Rozvádzače a istenie', 'Osvetlenie a ovládanie', 'Montáž a predaj klimatizácií', 'Odborná prehliadka a skúška'],
@@ -20,7 +20,7 @@ export const TRADES = [
     before: '/foto/robotnicka-elektro/02.jpg', after: '/foto/robotnicka-elektro/01.jpg',
   },
   {
-    name: 'Vodár', brand: 'Pán Vodár', accent: '#4562AD', ink: '#8FA6E6',
+    name: 'Vodár', brand: 'Pán Vodár', accent: '#4562AD', ink: 'var(--vod)',
     logo: '/logos/pan-vodar-lockup-negativ.svg', href: '/vodar',
     tagline: 'Voda, odpady a kúpeľňa bez prekvapení za obkladom.',
     tasks: ['Rozvody vody a kanalizácie', 'Kúpeľne a WC na kľúč', 'Prerábka jadra a stúpačiek', 'Podlahové kúrenie', 'Napojenie spotrebičov'],
@@ -29,8 +29,8 @@ export const TRADES = [
     before: '/foto/ruzinov-kupelna/02.jpg', after: '/foto/ruzinov-kupelna/01.jpg',
   },
   {
-    name: 'Stolárstvo', brand: 'Stolárstvo Pressburg', accent: '#E9E3D8', ink: '#E9E3D8',
-    logo: '/logos/stolarstvo-pressburg-lockup-negativ.svg', href: '/stolarstvo',
+    name: 'Stolárstvo', brand: 'Stolárstvo Pressburg', accent: '#231F20', ink: 'var(--sto)',
+    logo: '/logos/stolarstvo-pressburg-lockup-pozitiv.svg', href: '/stolarstvo',
     tagline: 'Nábytok vyrobený na rozmery vašej hotovej stavby.',
     tasks: ['Kuchyne na mieru', 'Vstavané a šatníkové skrine', 'Obklady stien a niky', 'Kancelársky nábytok', 'Montáž a doladenie na mieste'],
     guarantee: 'Predbežnú cenu pripravíme aj podľa približných rozmerov. Finálne zameriavame až po dokončení podláh, stien a stropov — výška sa počas stavby mení o 1–2 cm.',
@@ -48,22 +48,22 @@ export const CREW: Record<string, { name: string; bg: string }> = {
 
 export const STEPS = [
   {
-    title: 'Búranie & odpady', crew: ['pre'], ink: BRAND,
+    title: 'Búranie & odpady', crew: ['pre'], ink: 'var(--green-t)',
     text: 'Demontáž, búracie práce, ochrana spoločných priestorov a priebežný odvoz sutiny. Priestor pripravíme tak, aby ďalšie remeslá mohli nastúpiť hneď.',
     out: 'Čistý priestor a zameraný skutočný stav.',
   },
   {
-    title: 'Rozvody vody & elektriny', crew: ['vod', 'ele'], ink: '#FF6B70',
+    title: 'Rozvody vody & elektriny', crew: ['vod', 'ele'], ink: 'var(--elek)',
     text: 'Vodár a elektrikár pracujú v jednom harmonograme. Trasy rozvodov dohodneme vopred, aby sa nekrížili a sedeli s budúcim nábytkom.',
     out: 'Hotové rozvody, nafotené pred zakrytím.',
   },
   {
-    title: 'Omietky & obklady', crew: ['pre'], ink: BRAND,
+    title: 'Omietky & obklady', crew: ['pre'], ink: 'var(--green-t)',
     text: 'Omietky, stierky, sadrokartón, obklady a dlažby. Rozmery ník a stien pripravujeme rovno pre stolárov.',
     out: 'Hotové povrchy pripravené na montáž.',
   },
   {
-    title: 'Nábytok na mieru', crew: ['sto'], ink: '#E9E3D8',
+    title: 'Nábytok na mieru', crew: ['sto'], ink: 'var(--sto)',
     text: 'Kuchyne, vstavané skrine a obklady vyrábame podľa zamerania hotovej stavby, nie podľa pôvodného výkresu.',
     out: 'Priestor pripravený na bývanie alebo prevádzku.',
   },

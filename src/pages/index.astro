@@ -1,32 +1,36 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
 import '../styles/site.css';
-import { BRAND, TRADES, CREW, STEPS, JOBS, PRICES, SLIDES, CHIPS } from '../data/home';
+import { TRADES, CREW, STEPS, PRICES, CHIPS } from '../data/home';
 
 const title = 'Profi Prerábky Team – Kompletné rekonštrukcie s vlastnými remeselníkmi';
 const description = 'Kompletné rekonštrukcie bytov, domov a kancelárií v Bratislave. Prerábky, elektrikár, vodár a stolárstvo v jednom tíme.';
 
 const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
-const phoneIcon = (size: number, stroke = 'currentColor') => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>`;
+const phoneIcon = (size: number) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>`;
 const waIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.5-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.9-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.5.3 0 .1 0 .7-.2 1.3z"></path></svg>';
-const playIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>';
 
-const t0 = TRADES[0];
-const s0 = STEPS[0];
-const j0 = JOBS[0];
-const marquee = Array.from({ length: 4 });
+const CARDS = [
+  { t: TRADES[0], name: 'Prerábky na kľúč', line: 'Byt, dom alebo kancelária od búrania po odovzdanie.', img: '/foto/ruzinov-kuchyna-obyvacka/01.jpg' },
+  { t: TRADES[1], name: 'Pán Elektrikár', line: 'Rozvody, ističe, svetlá, revízie a klimatizácie.', img: '/foto/robotnicka-elektro/01.jpg' },
+  { t: TRADES[2], name: 'Pán Vodár', line: 'Rozvody, batérie, stúpačky, zatekajúce spoje.', img: '/foto/ruzinov-kupelna/01.jpg' },
+  { t: TRADES[3], name: 'Stolárstvo Pressburg', line: 'Kuchyne a nábytok na mieru hotovej stavby.', img: '/foto/kuchyna-stolarstvo/01.jpg' },
+];
+const ba = TRADES[0];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} ogImage="/media/hero-v2-poster.jpg">
 <div class="home">
 
-<!-- 0. INTRO -->
+<!-- INTRO: raz, pri prvej návšteve, s preskočením -->
 <div id="intro" role="dialog" aria-label="Úvodné video">
   <video id="intro-video" autoplay muted playsinline preload="auto" aria-label="Od pôdorysu po kľúč – Profi Prerábky Team">
     <source src="/media/intro-720.mp4" type="video/mp4" media="(max-width: 900px)" />
     <source src="/media/intro-1080.mp4" type="video/mp4" />
   </video>
-  <button type="button" class="btn ghost" id="intro-skip" style="position:absolute;right:clamp(20px,5vw,48px);bottom:clamp(20px,5vw,48px);background:rgba(13,18,21,0.6)">
+  <button type="button" class="btn" id="intro-skip" style="position:absolute;right:clamp(20px,5vw,48px);bottom:clamp(20px,5vw,48px);background:rgba(13,18,21,0.6);border-color:rgba(238,240,243,0.4);color:#eef0f3">
     Preskočiť intro <Fragment set:html={arrow} />
   </button>
 </div>
@@ -40,456 +44,305 @@ const marquee = Array.from({ length: 4 });
   })();
 </script>
 
-<!-- 1. HERO -->
-<section aria-label="Úvod" class="hero">
-  <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden">
-    {SLIDES.map((s, i) => (
-      <div class="kb hero-slide" style={`position:absolute;inset:0;background:${s.bg};opacity:${i === 0 ? 1 : 0};transition:opacity 1.6s ease`}>
-        {s.tag && <span style="position:absolute;right:20px;bottom:20px;font-size:11px;font-weight:600;letter-spacing:0.2em;color:rgba(238,240,243,0.5)">{s.tag}</span>}
-      </div>
-    ))}
+<SiteHeader />
+
+<!-- HERO: video s posterom, nadpis pod ním (video má vlastné titulky) -->
+<section class="hero" aria-label="Úvod">
+  <div class="hero-media" id="hero-media">
+    <img src="/media/hero-v2-poster.jpg" alt="Hotová obývačka po rekonštrukcii na kľúč" fetchpriority="high" />
   </div>
-  <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,32,40,0.72) 0%, rgba(20,32,40,0.18) 40%, rgba(15,25,32,0.94) 100%), linear-gradient(90deg, rgba(20,32,40,0.8) 0%, rgba(20,32,40,0) 62%)"></div>
-  <div class="glow" aria-hidden="true" style="left:-8%;bottom:-14%;width:52%;height:70%;background:radial-gradient(circle at 40% 40%, rgba(81,174,75,0.30), rgba(81,174,75,0) 62%)"></div>
-  <div class="glow" aria-hidden="true" style="right:-10%;top:-16%;width:46%;height:62%;background:radial-gradient(circle at 50% 50%, rgba(91,127,146,0.34), rgba(91,127,146,0) 64%)"></div>
-
-  <header style="position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:24px clamp(20px,5vw,72px)">
-    <a href="/" aria-label="Profi Prerábky team – domov" style="display:flex;align-items:center">
-      <img src="/logos/profi-prerabky-team-negativ.svg" alt="Profi Prerábky team" style="height:52px;width:auto" />
-    </a>
-    <button type="button" class="burger btn ghost" id="burger" aria-expanded="false" aria-label="Menu" style="min-height:44px;padding:0 16px;font-size:12px;letter-spacing:0.1em">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
-      MENU
-    </button>
-    <nav aria-label="Hlavná navigácia" class="navlinks" id="navlinks">
-      <a href="/male-prace">Malé práce</a>
-      <a href="/rekonstrukcie">Rekonštrukcie</a>
-      <a href="#remesla">Remeslá</a>
-      <a href="/cennik">Cenník</a>
-      <a href="#postup">Postup</a>
-      <a href="/realizacie">Realizácie</a>
-      <a href="#dopyt">Kontakt</a>
-    </nav>
-  </header>
-
-  <div id="hero" style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,5vw,72px) clamp(72px,10vh,120px);max-width:1320px">
-    <div class="fade" style="display:inline-flex;align-self:flex-start;align-items:center;gap:10px;border:1px solid rgba(238,240,243,0.22);padding:9px 16px;font-size:12px;font-weight:500;letter-spacing:0.1em;margin-bottom:36px;background:rgba(13,18,21,0.4)">
-      <span style={`width:6px;height:6px;background:${BRAND}`}></span>
-      Bratislava a okolie · 4 špecializované remeslá v jednom tíme
+  <div class="wrap" style="padding-block:clamp(40px,5vw,72px) clamp(56px,7vw,96px)">
+    <p class="eyebrow">Bratislava a okolie</p>
+    <h1>Kompletné rekonštrukcie s vlastnými remeselníkmi.<br /><span class="sub">Od búrania po nábytok na mieru.</span></h1>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:36px">
+      <a href="#dopyt" class="btn btn--pri">Napísať dopyt <Fragment set:html={arrow} /></a>
+      <a href="tel:+421948536398" class="btn btn--sec"><Fragment set:html={phoneIcon(16)} /> +421 948 536 398</a>
+      <a href="https://wa.me/421948536398" class="more" style="margin:0 0 0 8px"><Fragment set:html={waIcon} /> WhatsApp</a>
     </div>
-    <h1 style="margin:0;font-weight:600;font-size:min(10.2vw, clamp(40px,6.4vw,96px));line-height:1.02;letter-spacing:-0.025em">
-      <span class="line l1"><span>Kompletné rekonštrukcie</span></span>
-      <span class="line l2"><span>s vlastnými remeselníkmi.</span></span>
-      <span class="line l3"><span class="dline" style={`color:${BRAND}`}>Od búrania po nábytok na mieru.</span></span>
-    </h1>
-    <div class="fade2" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:44px">
-      <a href="#dopyt" class="btn" style="min-height:52px;padding:0 28px;background:#EEF0F3;color:#0D1215;font-weight:600;font-size:14px;letter-spacing:0.06em">Nezáväzný dopyt <Fragment set:html={arrow} /></a>
-      <a href="https://wa.me/421948536398" class="btn" style="min-height:52px;padding:0 24px;background:#25D366;color:#0D1215;font-weight:600;font-size:14px;letter-spacing:0.04em"><Fragment set:html={waIcon} /> WhatsApp</a>
-      <a href="tel:+421948536398" class="btn" style="min-height:52px;padding:0 24px;border:1px solid rgba(238,240,243,0.35);color:#EEF0F3;font-weight:500;font-size:14px;letter-spacing:0.04em"><Fragment set:html={phoneIcon(16)} /> +421 948 536 398</a>
-    </div>
-  </div>
-
-  <div class="scrollcue" aria-hidden="true">
-    SCROLL
-    <span style="display:block;width:1px;height:44px;background:rgba(238,240,243,0.15);position:relative;overflow:hidden"><span class="cue" style="position:absolute;inset:0;background:#EEF0F3"></span></span>
   </div>
 </section>
 
-<!-- 2. ROZCESTNÍK -->
-<section aria-label="Čo potrebujete" style="padding:clamp(56px,7vw,88px) clamp(20px,5vw,72px);max-width:1320px;margin:0 auto">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px">
-    <div class="panel card" style={`display:flex;flex-direction:column;gap:20px;border-top:3px solid ${BRAND};padding:clamp(28px,3.4vw,44px)`}>
-      <div>
-        <div class="eyebrow" style={`color:${BRAND}`}>RÝCHLO A NA HODINY</div>
-        <div style="font-size:clamp(26px,3vw,36px);font-weight:600;letter-spacing:-0.02em;margin-top:12px">Potrebujem malú prácu</div>
-      </div>
-      <div style="font-size:15px;line-height:1.65;color:rgba(238,240,243,0.7)">Vyberte, o čo ide — ukážeme cenu výjazdu. Zvyčajne termín do pár dní.</div>
-      <div role="group" aria-label="Typ malej práce" style="display:flex;flex-wrap:wrap;gap:8px">
-        {JOBS.map((j, i) => (
-          <button type="button" class:list={['tab', 'chip', { on: i === 0 }]} data-job={i} aria-pressed={i === 0 ? 'true' : 'false'} style="min-height:44px;padding:0 14px;font-size:13px;font-weight:500">{j.label}</button>
-        ))}
-      </div>
-      <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(238,240,243,0.1)">
-        <span style="display:block;font-size:24px;font-weight:600"><span id="job-price">{j0.price}</span> <span id="job-label" style="font-size:14px;font-weight:500;color:rgba(238,240,243,0.7)">{j0.priceLabel}</span></span>
-        <span id="job-note" style="display:block;font-size:12px;line-height:1.6;color:rgba(238,240,243,0.5);margin-top:4px">{j0.note}</span>
-        <span style="display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:12px">
-          <a href="/cennik" class="ulink">Celý cenník</a>
-          <a href="/male-prace" class="ulink">Malé práce</a>
-          <a href="/elektrikar" class="ulink">Elektrikár</a>
-          <a href="/vodar" class="ulink">Vodár</a>
-        </span>
-        <a id="job-cta" href={j0.href} style={`display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:44px;font-size:13px;font-weight:600;letter-spacing:0.1em;color:${BRAND}`}><span id="job-cta-text">{j0.cta}</span> <Fragment set:html={arrow} /></a>
-      </div>
+<!-- B · ČÍSELNÝ PÁS -->
+<section class="sec" aria-label="Fakty">
+  <div class="wrap">
+    <p class="eyebrow">Fakty</p>
+    <h2 class="statement">Cenu a podmienky poznáte vopred.<br /><span class="sub">Nie až pri faktúre.</span></h2>
+    <div class="stats" style="margin-top:clamp(32px,4vw,52px)">
+      <div class="rv"><span class="fig-s">4 remeslá</span><p style="margin:14px 0 0;font-weight:600;line-height:1.45">Elektrikár, vodár, stolár a prerábky pod jednou faktúrou.</p><a class="more" href="#remesla">Pozrieť remeslá</a></div>
+      <div class="rv"><span class="fig-s">2 roky</span><p style="margin:14px 0 0;font-weight:600;line-height:1.45">Záruka na všetky vykonané práce, pri každej zákazke.</p><a class="more" href="#zaruka">Podmienky záruky</a></div>
+      <div class="rv"><span class="fig-s">50 €</span><p style="margin:14px 0 0;font-weight:600;line-height:1.45">Výjazd pri malej práci v Bratislave, bez DPH.</p><a class="more" href="/cennik">Celý cenník</a></div>
+      <div class="rv"><span class="fig-s">4 hodiny</span><p style="margin:14px 0 0;font-weight:600;line-height:1.45">Najdlhšie čakáte na prvú odpoveď v pracovnom čase.</p><a class="more" href="#dopyt">Napísať dopyt</a></div>
     </div>
-
-    <a href="/rekonstrukcie" class="panel card" style="color:#EEF0F3;display:flex;flex-direction:column;gap:20px;border-top:3px solid #EEF0F3;padding:clamp(28px,3.4vw,44px)">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
-        <div>
-          <div class="eyebrow" style="color:rgba(238,240,243,0.75)">CELÝ PROJEKT NA KĽÚČ</div>
-          <div style="font-size:clamp(26px,3vw,36px);font-weight:600;letter-spacing:-0.02em;margin-top:12px">Plánujem rekonštrukciu</div>
-        </div>
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex:none;margin-top:6px"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-      </div>
-      <div style="font-size:15px;line-height:1.65;color:rgba(238,240,243,0.7)">Byt, dom, kancelária alebo kúpeľňa. Jedna zmluva, jeden harmonogram, štyri remeslá z jedného tímu.</div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px">
-        {['Byt', 'Dom', 'Kancelária', 'Kúpeľňa'].map((x) => <span class="pill">{x}</span>)}
-      </div>
-      <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(238,240,243,0.1)">
-        <span style="display:block;font-size:24px;font-weight:600">50 € <span style="font-size:14px;font-weight:500;color:rgba(238,240,243,0.7)">obhliadka v Bratislave</span></span>
-        <span style="display:block;font-size:12px;color:rgba(238,240,243,0.5);margin-top:4px">61,50 € s DPH · pri realizácii sa celá odpočíta z ceny</span>
-      </div>
-    </a>
   </div>
 </section>
 
-<!-- 3. VIDEO -->
-<section aria-label="Od pôdorysu po kľúč" style="padding:0 0 clamp(72px,9vw,120px)">
-  <div style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">
-    <div class="rv" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px">
-      <h2 style="margin:0;font-weight:600;font-size:clamp(28px,3.6vw,48px);letter-spacing:-0.02em;line-height:1.1">Od pôdorysu <span class="dline" style={`color:${BRAND}`}>po kľúč.</span></h2>
-      <button type="button" class="btn ghost" id="replay-video" style="min-height:48px;padding:0 22px"><Fragment set:html={playIcon} /> Prehrať znova</button>
+<!-- D · ROZCESTNÍK -->
+<section class="sec sec--alt" aria-label="Čo potrebujete">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:clamp(48px,6vw,88px)">
+    <div class="altmod">
+      <img class="ph rv" src="/foto/robotnicka-elektro/01.jpg" alt="Nové osvetlenie v kúpeľni" loading="lazy" />
+      <div class="rv">
+        <p class="eyebrow">Malé práce</p>
+        <h2 style="margin:0;font-size:clamp(24px,2.8vw,34px);font-weight:600;letter-spacing:-0.02em;line-height:1.12">Bez čakania na celú rekonštrukciu.</h2>
+        <p style="margin:14px 0 0;color:var(--ink-muted);font-size:15.5px;line-height:1.62;max-width:56ch">Výmena zásuvky, zatekajúca batéria, montáž klimatizácie. Výjazd v Bratislave stojí 50 € bez DPH a zahŕňa zistenie príčiny, nie samotnú opravu. Termín zvyčajne do pár dní.</p>
+        <a class="more" href="/male-prace">Malé práce a ceny</a>
+      </div>
     </div>
-    <div class="panel" style="position:relative;overflow:hidden">
-      <video id="main-video" poster="/media/intro-poster.jpg" muted playsinline preload="metadata" aria-label="3D animácia: od pôdorysu po odovzdanie na kľúč" style="width:100%;height:auto;display:block">
-        <source src="/media/intro-720.mp4" type="video/mp4" media="(max-width: 900px)" />
-        <source src="/media/intro-1080.mp4" type="video/mp4" />
-      </video>
+    <div class="altmod flip">
+      <img class="ph rv" src="/foto/ruzinov-kuchyna-obyvacka/03.jpg" alt="Kuchyňa a obývačka po rekonštrukcii v Ružinove" loading="lazy" />
+      <div class="rv">
+        <p class="eyebrow">Rekonštrukcie</p>
+        <h2 style="margin:0;font-size:clamp(24px,2.8vw,34px);font-weight:600;letter-spacing:-0.02em;line-height:1.12">Jedna zmluva, jeden harmonogram.</h2>
+        <p style="margin:14px 0 0;color:var(--ink-muted);font-size:15.5px;line-height:1.62;max-width:56ch">Byt, dom, kancelária alebo kúpeľňa. Obhliadka stojí 50 € bez DPH a pri realizácii ju celú odpočítame z ceny.</p>
+        <a class="more" href="/rekonstrukcie">Ako prebieha rekonštrukcia</a>
+      </div>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;font-size:12px;letter-spacing:0.08em;color:rgba(238,240,243,0.6)">
-      {['Navrhneme', 'Postavíme', 'Rozvedieme', 'Omietneme', 'Zariadime na mieru', 'Odovzdáme na kľúč'].map((x, i, a) => (
-        <Fragment><span>{x}</span>{i < a.length - 1 && <span aria-hidden="true" style={`color:${BRAND}`}>·</span>}</Fragment>
+  </div>
+</section>
+
+<!-- C · ŠTVORKA REMESIEL -->
+<section id="remesla" class="sec" aria-label="Remeslá">
+  <div class="wrap">
+    <p class="eyebrow">Remeslá</p>
+    <h2 class="statement">Štyri remeslá. Jeden tím.<br /><span class="sub">Na stavbe sa nečakajú navzájom.</span></h2>
+    <div class="cards4" style="margin-top:clamp(32px,4vw,52px)">
+      {CARDS.map((c) => (
+        <article class="rv">
+          <a href={c.t.href} tabindex="-1" aria-hidden="true"><img class="ph" src={c.img} alt="" loading="lazy" /></a>
+          <span class="trade-strip" style={`background:${c.t.accent}`}></span>
+          <h3 style="margin:14px 0 6px;font-size:19px;font-weight:600;line-height:1.3">{c.name}</h3>
+          <p style="margin:0;font-size:14px;line-height:1.55;color:var(--ink-muted)">{c.line}</p>
+          <a class="more" href={c.t.href}>Viac <span class="sr-only">o {c.name}</span></a>
+        </article>
       ))}
     </div>
   </div>
 </section>
 
-<!-- 4. MARQUEE -->
-<div aria-hidden="true" style="border-top:1px solid rgba(238,240,243,0.1);border-bottom:1px solid rgba(238,240,243,0.1);padding:22px 0;overflow:hidden">
-  <div class="track" style="font-family:Spectral,Georgia,serif;font-size:34px;gap:48px;white-space:nowrap;color:rgba(238,240,243,0.85)">
-    {marquee.map(() => (
-      <Fragment>
-        <span>Prerábky</span><span style={`color:${BRAND}`}>✕</span>
-        <span style="font-style:italic">Elektrikár</span><span style={`color:${BRAND}`}>✕</span>
-        <span>Vodár</span><span style={`color:${BRAND}`}>✕</span>
-        <span style="font-style:italic">Stolárstvo</span><span style={`color:${BRAND}`}>✕</span>
-      </Fragment>
-    ))}
-  </div>
-</div>
-
-<!-- 5. STATEMENT -->
-<section style="padding:clamp(96px,14vw,180px) clamp(20px,5vw,72px);max-width:1320px;margin:0 auto">
-  <p class="rv kicker" style={`margin:0 0 28px;color:${BRAND}`}>PREČO JEDEN TÍM</p>
-  <h2 class="rv" style="margin:0;font-weight:500;font-size:clamp(32px,4.6vw,68px);line-height:1.12;letter-spacing:-0.02em;max-width:1100px">Jedna zmluva. Jeden harmonogram. <span class="dline" style="color:rgba(238,240,243,0.6)">Štyri remeslá, ktoré sa na stavbe nečakajú navzájom.</span></h2>
-  <div class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;margin-top:72px;border-top:1px solid rgba(238,240,243,0.12);padding-top:36px">
-    <div><div class="pillar-t">Vlastní ľudia</div><div class="pillar-d">Murári, elektrikári, vodári aj stolári sú z jedného tímu. Žiadne preposielanie práce ďalej.</div></div>
-    <div><div class="pillar-t">Jeden zodpovedný majster</div><div class="pillar-d">Vy voláte jednému človeku. On rieši poradie remesiel, materiál aj termíny.</div></div>
-    <div><div class="pillar-t">Nadväznosť bez prestojov</div><div class="pillar-d">Rozvody, povrchy a nábytok plánujeme spolu, takže stolár dostane presne tie rozmery, ktoré murár postavil.</div></div>
+<!-- D · PRED / PO -->
+<section class="sec" aria-label="Pred a po">
+  <div class="wrap altmod">
+    <div class="rv">
+      <div id="ba-box" style="position:relative;aspect-ratio:10/7;overflow:hidden;background:var(--paper-alt)">
+        <img src={ba.before} alt="" aria-hidden="true" class="ba-img" loading="lazy" />
+        <div aria-hidden="true" class="ba-tag" style="left:16px">PRED</div>
+        <div aria-hidden="true" id="ba-after" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)">
+          <img src={ba.after} alt="" class="ba-img" loading="lazy" />
+          <div class="ba-tag" style="right:16px">PO</div>
+        </div>
+        <div aria-hidden="true" id="ba-handle" style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px);pointer-events:none">
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#15202a;display:flex;align-items:center;justify-content:center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg>
+          </div>
+        </div>
+        <label for="ba" class="sr-only">Porovnanie pred a po</label>
+        <input id="ba" class="range" type="range" min="0" max="100" value="50" />
+      </div>
+      <p style="margin:12px 0 0;font-size:13px;color:var(--ink-muted)">{ba.caseLabel} · {ba.place}</p>
+    </div>
+    <div class="rv">
+      <p class="eyebrow">Realizácie</p>
+      <h2 style="margin:0;font-size:clamp(24px,2.8vw,34px);font-weight:600;letter-spacing:-0.02em;line-height:1.12">Pred a po, z rovnakého miesta.</h2>
+      <p style="margin:14px 0 0;color:var(--ink-muted);font-size:15.5px;line-height:1.62;max-width:56ch">Posuňte jazdec. Fotky zverejňujeme so súhlasom klientov, bez mien a adries, len s typom práce a mestskou časťou.</p>
+      <a class="more" href="/realizacie">Všetky realizácie</a>
+    </div>
   </div>
 </section>
 
-<!-- 6. REMESLÁ -->
-<section id="remesla" style="padding:0 clamp(20px,5vw,72px) clamp(96px,12vw,160px);max-width:1440px;margin:0 auto">
-  <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px">
-    <h2 style="margin:0;font-weight:600;font-size:clamp(36px,5vw,72px);letter-spacing:-0.025em;line-height:1">Štyri remeslá.<br /><span id="trade-title" class="dline" style={`color:${t0.ink};transition:color .5s`}>Jeden tím.</span></h2>
-    <p style="margin:0;max-width:380px;font-size:15px;line-height:1.65;color:rgba(238,240,243,0.65)">Vyberte remeslo a posuňte jazdec Pred / Po.</p>
+<!-- A · PREČO JEDEN TÍM -->
+<section class="sec sec--alt" aria-label="Prečo jeden tím">
+  <div class="wrap">
+    <p class="eyebrow">Prečo jeden tím</p>
+    <h2 class="statement">Jeden majster vedie celú zákazku.<br /><span class="sub">Nehľadáte, kto za čo môže.</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:32px 40px;margin-top:clamp(32px,4vw,52px);border-top:1px solid var(--line);padding-top:32px">
+      <div class="rv"><div class="pillar-t">Vlastní ľudia</div><div class="pillar-d">Murári, elektrikári, vodári aj stolári sú z jedného tímu. Prácu neposielame ďalej.</div></div>
+      <div class="rv"><div class="pillar-t">Jeden zodpovedný majster</div><div class="pillar-d">Voláte jednému človeku. Rieši poradie remesiel, materiál aj termíny.</div></div>
+      <div class="rv"><div class="pillar-t">Nadväznosť bez prestojov</div><div class="pillar-d">Stolár dostane presne tie rozmery, ktoré murár postavil, lebo rozvody, povrchy a nábytok plánujeme spolu.</div></div>
+    </div>
   </div>
+</section>
 
-  <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
-    <div role="group" aria-label="Výber remesla" style="flex:1 1 280px;display:flex;flex-direction:column;gap:10px">
-      {TRADES.map((tr, i) => (
-        <button type="button" class:list={['tab', 'trade-tab', { on: i === 0 }]} data-trade={i} aria-pressed={i === 0 ? 'true' : 'false'} style={`--accent:${tr.accent}`}>
-          <span style="font-size:12px;font-weight:600;letter-spacing:0.1em;opacity:0.7">0{i + 1}</span>
-          <span style="flex:1">
-            <span style="display:block;font-size:20px;font-weight:600;letter-spacing:-0.01em">{tr.name}</span>
-            <span style="display:block;font-size:12px;letter-spacing:0.08em;margin-top:4px;opacity:0.7">{tr.brand}</span>
+<!-- CENNÍK -->
+<section class="sec" aria-label="Ceny malých prác">
+  <div class="wrap">
+    <p class="eyebrow">Cenník</p>
+    <h2 class="statement">Cenu výjazdu poznáte pred výjazdom.<br /><span class="sub">Rovnakú pre všetky štyri značky.</span></h2>
+    <ul style="list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;border-top:1px solid var(--ink);max-width:880px">
+      {PRICES.map((p) => (
+        <li style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)">
+          <span style="font-size:15px;line-height:1.5">{p.label}</span>
+          <span style="text-align:right;flex:none;font-variant-numeric:tabular-nums">
+            <span style="display:block;font-size:19px;font-weight:600">{p.main}</span>
+            <span style="display:block;font-size:12px;color:var(--ink-muted);margin-top:2px">{p.sub}</span>
           </span>
-          <span class="dot" style="width:10px;height:10px;flex:none"></span>
-        </button>
+        </li>
       ))}
-    </div>
-
-    <div style="flex:999 1 640px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px">
-      <div class="panel" id="trade-panel" style={`border-top:3px solid ${t0.accent};padding:36px;display:flex;flex-direction:column;gap:26px;transition:border-color .5s`}>
-        <div id="trade-body" class="swap" style="display:flex;flex-direction:column;gap:26px">
-          <div>
-            <img id="trade-logo" src={t0.logo} alt={t0.brand} style="height:64px;width:auto" />
-            <div id="trade-tagline" class="dline" style="font-style:normal;font-size:30px;line-height:1.2;margin-top:12px">{t0.tagline}</div>
-          </div>
-          <ul id="trade-tasks" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
-            {t0.tasks.map((k, j) => (
-              <li class="task"><span class="task-n" style={`color:${t0.ink}`}>0{j + 1}</span><span class="task-l">{k}</span></li>
-            ))}
-          </ul>
-          <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:rgba(238,240,243,0.04)">
-            <svg id="trade-shield" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={t0.ink} stroke-width="1.8" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
-            <div id="trade-guarantee" style="font-size:14px;line-height:1.6;color:rgba(238,240,243,0.82)">{t0.guarantee}</div>
-          </div>
-          <a id="trade-link" href={t0.href} style={`display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:0.1em;color:${t0.ink};min-height:44px`}>PODROBNE O REMESLE <Fragment set:html={arrow} /></a>
-        </div>
-      </div>
-
-      <div id="realizacie" style="display:flex;flex-direction:column;gap:14px">
-        <div class="panel" style="position:relative;flex:1;min-height:440px;overflow:hidden;background:#1a1918">
-          <img id="ba-before" src={t0.before} alt="" aria-hidden="true" class="ba-img" />
-          <div aria-hidden="true" class="ba-tag" style="left:20px">PRED</div>
-          <div aria-hidden="true" id="ba-after" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)">
-            <img id="ba-after-img" src={t0.after} alt="" class="ba-img" />
-            <div class="ba-tag" style="right:20px">PO</div>
-          </div>
-          <div aria-hidden="true" id="ba-handle" style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:#EEF0F3;transform:translateX(-1px);pointer-events:none">
-            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#EEF0F3;color:#0D1215;display:flex;align-items:center;justify-content:center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg>
-            </div>
-          </div>
-          <label for="ba" class="sr-only">Porovnanie pred a po</label>
-          <input id="ba" class="range" type="range" min="0" max="100" value="50" />
-        </div>
-        <div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;color:rgba(238,240,243,0.6)">
-          <span id="trade-case">{t0.caseLabel}</span><span id="trade-place">{t0.place}</span>
-        </div>
-      </div>
-    </div>
+    </ul>
+    <p style="margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--ink-muted);max-width:66ch">Hlavná cena je bez DPH, pod ňou s DPH (23 %). Materiál sa účtuje zvlášť. Nacenenie veľkej zákazky je deň práce, preto obhliadku účtujeme a pri realizácii ju celú odpočítame.</p>
+    <a class="more" href="/cennik">Celý cenník</a>
   </div>
 </section>
 
-<!-- 7. CENY A ZÁRUKA -->
-<section aria-label="Ceny a záruka" style="padding:0 clamp(20px,5vw,72px) clamp(96px,12vw,160px);max-width:1440px;margin:0 auto">
-  <div class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px">
-    <div class="panel" style="padding:36px;display:flex;flex-direction:column;gap:24px">
-      <div>
-        <div class="eyebrow" style={`color:${BRAND}`}>CENY MALÝCH PRÁC</div>
-        <div class="dline" style="font-style:normal;font-size:30px;line-height:1.2;margin-top:12px">Rovnaké pre všetky štyri značky.</div>
-      </div>
-      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
-        {PRICES.map((p) => (
-          <li style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid rgba(238,240,243,0.08)">
-            <span style="font-size:15px;line-height:1.5;color:rgba(238,240,243,0.86)">{p.label}</span>
-            <span style="text-align:right;flex:none">
-              <span style="display:block;font-size:20px;font-weight:600">{p.main}</span>
-              <span style="display:block;font-size:11px;color:rgba(238,240,243,0.5);margin-top:2px">{p.sub}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <div style="font-size:12px;line-height:1.6;color:rgba(238,240,243,0.55)">Hlavná cena je bez DPH, pod ňou je cena s DPH (23 %). Materiál sa účtuje zvlášť. Nacenenie veľkej zákazky je deň práce, preto obhliadku účtujeme — pri realizácii ju celú odpočítame.</div>
-      <a href="/cennik" style={`display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:0.1em;color:${BRAND};min-height:44px`}>CELÝ CENNÍK <Fragment set:html={arrow} /></a>
+<!-- TMAVÁ KOTVA 1 · ZÁRUKA -->
+<section id="zaruka" class="sec sec--deep deep" aria-label="Záruka">
+  <div class="wrap">
+    <p class="eyebrow">Záruka</p>
+    <h2 class="statement">Dva roky na všetky práce.<br /><span class="sub">Desať na obklady, doživotne na remeslo.</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0;margin-top:clamp(32px,4vw,52px);border-top:1px solid var(--line)">
+      <div class="rv" style="padding:28px 28px 32px 0;border-bottom:1px solid var(--line)"><span class="fig-s">2 roky</span><p style="margin:14px 0 0;color:var(--ink-soft);line-height:1.6">Na všetky vykonané práce. Štandard pri každej zákazke.</p></div>
+      <div class="rv" style="padding:28px 28px 32px 0;border-bottom:1px solid var(--line)"><span class="fig-s">10 rokov</span><p style="margin:14px 0 0;color:var(--ink-soft);line-height:1.6">Na obklady a dlažby z produktov Sopro na pevnom, stabilnom podklade.</p></div>
+      <div class="rv" style="padding:28px 28px 32px 0;border-bottom:1px solid var(--line)"><span class="fig-s">Doživotne</span><p style="margin:14px 0 0;color:var(--ink-soft);line-height:1.6">Garancia kvality remeselnej práce, nielen kým plynie zákonná záruka.</p></div>
     </div>
-
-    <div style="background:linear-gradient(180deg, #3a5768 0%, #2a4150 100%);border-radius:14px;box-shadow:0 0 0 1px rgba(228,237,241,0.14), 0 24px 60px rgba(0,0,0,0.38);padding:36px;display:flex;flex-direction:column;gap:24px">
-      <div>
-        <div class="eyebrow" style="color:rgba(238,240,243,0.75)">ZÁRUKA</div>
-        <div class="dline" style="font-style:normal;font-size:30px;line-height:1.2;margin-top:12px">Dva roky, desať rokov <span style={`font-style:italic;color:${BRAND}`}>a jedna doživotná.</span></div>
-      </div>
-      <div class="wr"><span class="wr-n">2</span><span class="wr-t"><strong>roky na všetky vykonané práce</strong> — štandard pri každej zákazke.</span></div>
-      <div class="wr"><span class="wr-n">10</span><span class="wr-t"><strong>rokov na obklady a dlažby</strong> — pri splnení podmienok nižšie.</span></div>
-      <div style={`display:flex;gap:18px;align-items:baseline;background:rgba(13,18,21,0.3);border-left:2px solid ${BRAND};padding:16px 18px`}>
-        <span class="wr-n" style={`color:${BRAND}`}>∞</span>
-        <span class="wr-t"><strong>Doživotná garancia kvality remeselnej práce.</strong> Ručíme za to, že práca je odvedená kvalitne a podľa technologických postupov — nielen dovtedy, kým plynie zákonná záruka.</span>
-      </div>
-      <div style="font-size:12px;line-height:1.7;color:rgba(238,240,243,0.7);background:rgba(13,18,21,0.3);padding:14px 16px">
-        Podmienky: 10-ročná záruka na obklady a dlažby platí pri použití produktov Sopro a na pevnom, stabilnom podklade. Doživotná garancia sa vzťahuje na vyhotovenie práce — nie na opotrebenie materiálu, zásahy iných firiem ani na provizórne riešenia, ktoré si vyžiada klient. [OVERIŤ ZNENIE S PRÁVNIKOM]
-      </div>
-    </div>
-
-    <div class="panel" style="padding:36px;display:flex;flex-direction:column;gap:20px">
-      <div>
-        <div class="eyebrow" style={`color:${BRAND}`}>HODNOTENIA</div>
-        <div class="dline" style="font-style:normal;font-size:30px;line-height:1.2;margin-top:12px">Google recenzie štyroch firiem.</div>
-      </div>
-      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;border:1px dashed rgba(238,240,243,0.22);padding:24px;text-align:center">
-        <div style="font-size:12px;letter-spacing:0.2em;color:rgba(238,240,243,0.6)">[WIDGET GOOGLE RECENZIÍ]</div>
-        <div style="font-size:13px;line-height:1.6;color:rgba(238,240,243,0.5)">Načítané cez Google Places API — hodnotenie, počet recenzií a odkaz na profil. Recenzie sa neprepisujú ručne.</div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:rgba(238,240,243,0.6)">
-        {['Profi Prerábky', 'Pán Elektrikár', 'Pán Vodár', 'Stolárstvo Pressburg'].map((x) => <span style="padding:6px 12px;border:1px solid rgba(238,240,243,0.18)">{x}</span>)}
-      </div>
-    </div>
+    <p style="margin:24px 0 0;font-size:14px;line-height:1.7;color:var(--ink-muted);max-width:72ch">Doživotná garancia sa vzťahuje na vyhotovenie práce. Nevzťahuje sa na opotrebenie materiálu, zásahy iných firiem ani na provizórne riešenia, ktoré si vyžiada klient. [OVERIŤ ZNENIE S PRÁVNIKOM]</p>
   </div>
 </section>
 
-<!-- 8. POSTUP -->
-<section id="postup" style="background:linear-gradient(180deg, #e7eef2 0%, #d8e2e8 55%, #cbd7de 100%);color:#0D1215;padding:clamp(96px,12vw,160px) clamp(20px,5vw,72px)">
-  <div style="max-width:1320px;margin:0 auto">
-    <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:64px">
-      <div>
-        <p class="kicker" style="margin:0 0 20px;color:#2F4858">AKO PRACUJEME V TANDEME</p>
-        <h2 style="margin:0;font-weight:600;font-size:clamp(34px,4.8vw,68px);letter-spacing:-0.025em;line-height:1.02;color:#0D1215">Remeslá idú za sebou,<br /><span class="dline">nie cez seba.</span></h2>
-      </div>
-      <button type="button" class="btn" id="steps-play" style="min-height:48px;padding:0 22px;background:transparent;border:1px solid #0D1215;color:#0D1215;font-weight:600;font-size:13px;letter-spacing:0.08em"><Fragment set:html={playIcon} /> <span id="steps-play-label">Prehráva sa…</span></button>
-    </div>
-
-    <div style="position:relative;height:2px;background:rgba(13,18,21,0.12);margin-bottom:8px">
-      <div id="steps-progress" style="position:absolute;left:0;top:0;bottom:0;width:25%;background:#0D1215;transition:width .8s cubic-bezier(.2,.7,.1,1)"></div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0">
+<!-- POSTUP -->
+<section id="postup" class="sec" aria-label="Postup">
+  <div class="wrap">
+    <p class="eyebrow">Postup</p>
+    <h2 class="statement">Remeslá idú za sebou,<br /><span class="sub">nie cez seba.</span></h2>
+    <div class="steps4" style="margin-top:clamp(32px,4vw,52px)">
       {STEPS.map((s, i) => (
-        <button type="button" class="step" data-step={i} aria-pressed={i === 0 ? 'true' : 'false'} style={`opacity:${i === 0 ? 1 : 0.38}`}>
-          <span style="display:block;font-size:13px;font-weight:600;letter-spacing:0.1em">0{i + 1}</span>
-          <span style="display:block;font-size:22px;font-weight:600;letter-spacing:-0.01em;margin-top:18px;line-height:1.2">{s.title}</span>
-          <span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px">
-            {s.crew.map((c) => <span style={`font-size:11px;font-weight:600;letter-spacing:0.08em;padding:5px 9px;color:#EEF0F3;background:${CREW[c].bg}`}>{CREW[c].name}</span>)}
+        <article class="rv">
+          <span class="num">0{i + 1}</span>
+          <h3 style="margin:10px 0 0;font-size:20px;font-weight:600;line-height:1.3">{s.title}</h3>
+          <span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
+            {s.crew.map((c) => <span style={`font-size:11px;font-weight:600;letter-spacing:0.06em;padding:4px 8px;color:#fff;background:${CREW[c].bg}`}>{CREW[c].name}</span>)}
           </span>
-        </button>
+          <p style="margin:14px 0 0;font-size:14.5px;line-height:1.6;color:var(--ink-muted)">{s.text}</p>
+          <p style="margin:12px 0 0;font-size:14px;line-height:1.5;font-weight:600">{s.out}</p>
+        </article>
       ))}
     </div>
+  </div>
+</section>
 
-    <div id="step-detail" class="swap" style="margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px;background:linear-gradient(180deg, #22343f 0%, #131e26 100%);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.28);color:#EEF0F3;padding:clamp(28px,4vw,56px)">
-      <div>
-        <div id="step-num" class="dline" style={`font-style:normal;font-size:96px;line-height:0.9;color:${s0.ink}`}>01</div>
-        <div id="step-title" style="font-size:28px;font-weight:600;margin-top:18px;letter-spacing:-0.01em">{s0.title}</div>
-      </div>
-      <div id="step-text" style="font-size:16px;line-height:1.7;color:rgba(238,240,243,0.78)">{s0.text}</div>
-      <div style="border-left:1px solid rgba(238,240,243,0.15);padding-left:28px">
-        <div class="eyebrow" style="color:rgba(238,240,243,0.55)">ČO MÁTE PO TOMTO KROKU</div>
-        <div id="step-out" style="font-size:16px;line-height:1.6;margin-top:12px">{s0.out}</div>
-      </div>
+<!-- HODNOTENIA -->
+<section class="sec sec--alt" aria-label="Hodnotenia">
+  <div class="wrap">
+    <p class="eyebrow">Hodnotenia</p>
+    <h2 class="statement">Recenzie štyroch firiem na Google.<br /><span class="sub">Neprepisujeme ich ručne.</span></h2>
+    <div style="margin-top:clamp(32px,4vw,52px);border:1px dashed var(--ink-muted);padding:40px 24px;text-align:center;background:var(--paper)">
+      <p style="margin:0;font-size:12px;letter-spacing:0.2em;color:var(--ink-muted)">[WIDGET GOOGLE RECENZIÍ]</p>
+      <p style="margin:10px auto 0;font-size:14px;line-height:1.6;color:var(--ink-muted);max-width:56ch">Načítané cez Google Places API pre Profi Prerábky, Pána Elektrikára, Pána Vodára a Stolárstvo Pressburg: hodnotenie, počet recenzií a odkaz na profil.</p>
     </div>
   </div>
 </section>
 
-<!-- 9. DOPYT -->
-<section id="dopyt" style="padding:clamp(96px,12vw,160px) clamp(20px,5vw,72px);max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:64px">
-  <div class="rv" style="flex:1 1 340px">
-    <p class="kicker" style={`margin:0 0 20px;color:${BRAND}`}>NEZÁVÄZNÝ DOPYT</p>
-    <h2 style="margin:0;font-weight:600;font-size:clamp(34px,4.4vw,60px);letter-spacing:-0.025em;line-height:1.05">Povedzte nám,<br /><span class="dline">čo prerábate.</span></h2>
-    <p style="margin:28px 0 0;font-size:15px;line-height:1.7;color:rgba(238,240,243,0.68);max-width:400px">Ozveme sa, dohodneme obhliadku a pripravíme cenovú ponuku podľa skutočného stavu.</p>
-    <div style={`margin-top:24px;display:flex;gap:12px;align-items:flex-start;padding:16px 18px;background:rgba(81,174,75,0.1);border-left:2px solid ${BRAND};max-width:400px`}>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={BRAND} stroke-width="1.8" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-      <div style="font-size:14px;line-height:1.6;color:rgba(238,240,243,0.85)">Prvá odpoveď alebo návrh termínu do 2–4 hodín v pracovnom čase. Cenová ponuka podľa rozsahu do 1–10 pracovných dní.</div>
+<!-- E · TMAVÁ KOTVA 2 · VÝZVA -->
+<section class="sec sec--deep deep" aria-label="Výzva" style="padding-block:clamp(56px,7vw,96px)">
+  <div class="wrap cta">
+    <div>
+      <p class="eyebrow">Povedzte nám, o čo ide</p>
+      <h2 style="margin:0;font-size:clamp(24px,2.8vw,36px);font-weight:600;letter-spacing:-0.02em;line-height:1.12">Cenu často vieme povedať ešte pred výjazdom.</h2>
     </div>
-    <div style="margin-top:40px;display:flex;flex-direction:column;gap:18px;font-size:15px">
-      <a href="tel:+421948536398" class="crow"><span class="crow-l">DISPEČING</span>+421 948 536 398</a>
-      <a href="https://wa.me/421948536398" class="crow"><span class="crow-l">WHATSAPP</span>+421 948 536 398</a>
-      <a href="mailto:info@profiprerabkyteam.sk" class="crow"><span class="crow-l">E-MAIL</span>info@profiprerabkyteam.sk</a>
-      <div class="crow"><span class="crow-l">HODINY</span>Po–Pi 8:30–17:00</div>
-      <div class="crow"><span class="crow-l">OBLASŤ</span>Bratislava a okolie</div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a class="btn btn--pri" href="#dopyt">Napísať dopyt</a>
+      <a class="btn btn--sec" href="tel:+421948536398">+421 948 536 398</a>
     </div>
   </div>
-
-  <form id="lead-form" class="rv" style="flex:999 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:28px 32px;align-content:start">
-    <div style="grid-column:1 / -1">
-      <span class="flabel" style="display:block;margin-bottom:14px">O ČO IDE</span>
-      <div role="group" aria-label="Typ zákazky" style="display:flex;flex-wrap:wrap;gap:10px">
-        {['Malá práca / oprava', 'Rekonštrukcia'].map((label, i) => (
-          <button type="button" class:list={['tab', 'chip', 'lead-type', { on: i === 0 }]} data-lead={i} aria-pressed={i === 0 ? 'true' : 'false'} style="min-height:48px;padding:0 22px;font-size:14px;font-weight:600;letter-spacing:0.04em">{label}</button>
-        ))}
-      </div>
-      <input type="hidden" name="type" id="lead-type" value="small_work" />
-    </div>
-
-    <div><label for="f1" class="flabel">MENO</label><input id="f1" name="name" class="fld" type="text" autocomplete="name" required /></div>
-    <div><label for="f2" class="flabel">TELEFÓN</label><input id="f2" name="phone" class="fld" type="tel" autocomplete="tel" required /></div>
-    <div><label for="f6" class="flabel">E-MAIL</label><input id="f6" name="email" class="fld" type="email" autocomplete="email" /></div>
-    <div><label for="f4" class="flabel">LOKALITA</label><input id="f4" name="address" class="fld" type="text" placeholder="napr. Petržalka, Pezinok" /></div>
-    <div><label for="f3" class="flabel">REMESLO</label>
-      <select id="f3" name="trade" class="fld">
-        {['Kompletná rekonštrukcia', 'Kúpeľňa / WC', 'Elektroinštalácia', 'Vodoinštalácia', 'Klimatizácia', 'Hodinový majster', 'Nábytok na mieru', 'Komerčný priestor'].map((o) => <option>{o}</option>)}
-      </select>
-    </div>
-    <div><label for="f7" class="flabel">PREFEROVANÝ TERMÍN</label><input id="f7" name="preferred_date" class="fld" type="date" /><span class="fhint">Môžete uviesť aj viac termínov. Záväzným sa stáva až po potvrdení manažérom.</span></div>
-    <div style="grid-column:1 / -1"><label for="f5" class="flabel">ČO TREBA UROBIŤ</label><textarea id="f5" name="description" class="fld" rows="3" style="resize:vertical"></textarea></div>
-    <div style="grid-column:1 / -1"><label for="f8" class="flabel">FOTKY (VOLITEĽNÉ, MAX 5)</label><input id="f8" name="photos" class="fld" type="file" accept="image/*" multiple style="font-size:14px" /><span class="fhint">Fotka priestoru nám ušetrí jednu obhliadku navyše.</span></div>
-
-    <div style="grid-column:1 / -1;display:flex;gap:12px;align-items:flex-start">
-      <input id="f9" name="consent" type="checkbox" required style="width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:#51AE4B" />
-      <label for="f9" style="font-size:13px;line-height:1.6;color:rgba(238,240,243,0.7)">Súhlasím so spracovaním osobných údajov na účel vybavenia dopytu. <a href="/gdpr" style={`color:${BRAND}`}>Ochrana osobných údajov</a></label>
-    </div>
-
-    <div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:20px">
-      <button type="submit" class="btn" style={`min-height:54px;padding:0 32px;background:${BRAND};color:#0D1215;border:0;font-weight:700;font-size:14px;letter-spacing:0.08em`}>Odoslať dopyt</button>
-      <span id="lead-sent" role="status" hidden style="font-size:14px;line-height:1.6;color:rgba(238,240,243,0.85)">Ďakujeme. Ozveme sa vám do 4 hodín v pracovnom čase (Po–Pi 8:30–17:00).</span>
-    </div>
-  </form>
 </section>
 
-<!-- FOOTER -->
-<footer style="border-top:1px solid rgba(238,240,243,0.1);padding:56px clamp(20px,5vw,72px) 40px">
-  <div style="max-width:1320px;margin:0 auto">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(238,240,243,0.1);align-items:center">
-      <img src="/logos/profi-prerabky-negativ.svg" alt="Profi Prerábky" style="width:100%;max-width:170px;height:auto" />
-      <img src="/logos/pan-elektrikar-lockup-negativ.svg" alt="Pán Elektrikár" style="width:100%;max-width:170px;height:auto" />
-      <img src="/logos/pan-vodar-lockup-negativ.svg" alt="Pán Vodár" style="width:100%;max-width:170px;height:auto" />
-      <img src="/logos/stolarstvo-pressburg-lockup-negativ.svg" alt="Stolárstvo Pressburg" style="width:100%;max-width:170px;height:auto" />
-    </div>
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;margin-top:32px;font-size:12px;line-height:1.9;color:rgba(238,240,243,0.55)">
-      <div style="max-width:420px">
-        <span style="display:block;color:rgba(238,240,243,0.85);font-weight:600">Pressburg Team s.r.o.</span>
-        Žltá 2A, 851 07 Bratislava – Petržalka<br />
-        IČO 55330703<br />
-        info@profiprerabkyteam.sk · +421 948 536 398
-      </div>
-      <div class="fcol">
-        <span class="fcol-h">ZNAČKY</span>
-        <a href="https://profiprerabky.sk">profiprerabky.sk</a>
-        <a href="https://panelektrikar.sk">panelektrikar.sk</a>
-        <a href="https://panvodar.sk">panvodar.sk</a>
-      </div>
-      <div class="fcol">
-        <span class="fcol-h">SLEDUJTE NÁS</span>
-        <a href="https://www.instagram.com/profi_prerabky">Instagram</a>
-        <a href="https://www.facebook.com/profiprerabky">Facebook</a>
-      </div>
-      <div class="fcol">
-        <span class="fcol-h">PRÁVNE</span>
-        <a href="/gdpr">Ochrana osobných údajov</a>
-        <a href="/cookies">Cookies</a>
+<!-- DOPYT -->
+<section id="dopyt" class="sec" style="border-top:0" aria-label="Nezáväzný dopyt">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:clamp(40px,5vw,72px)">
+    <div style="flex:1 1 320px">
+      <p class="eyebrow">Nezáväzný dopyt</p>
+      <h2 class="statement">Ozveme sa do 4 hodín.<br /><span class="sub">V pracovnom čase.</span></h2>
+      <p style="margin:24px 0 0;font-size:15.5px;line-height:1.65;color:var(--ink-muted);max-width:44ch">Dohodneme obhliadku a pripravíme cenovú ponuku podľa skutočného stavu. Ponuka podľa rozsahu do 1–10 pracovných dní.</p>
+      <div style="margin-top:32px;display:flex;flex-direction:column;gap:6px;font-size:15px;border-top:1px solid var(--line);padding-top:16px">
+        <a href="tel:+421948536398" class="crow"><span class="crow-l">DISPEČING</span>+421 948 536 398</a>
+        <a href="https://wa.me/421948536398" class="crow"><span class="crow-l">WHATSAPP</span>+421 948 536 398</a>
+        <a href="mailto:info@profiprerabkyteam.sk" class="crow"><span class="crow-l">E-MAIL</span>info@profiprerabkyteam.sk</a>
+        <div class="crow"><span class="crow-l">HODINY</span>Po–Pi 8:30–17:00</div>
+        <div class="crow"><span class="crow-l">OBLASŤ</span>Bratislava a okolie</div>
       </div>
     </div>
+
+    <form id="lead-form" style="flex:999 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:28px 32px;align-content:start">
+      <div style="grid-column:1 / -1">
+        <span class="flabel" style="display:block;margin-bottom:14px">O ČO IDE</span>
+        <div role="group" aria-label="Typ zákazky" style="display:flex;flex-wrap:wrap;gap:10px">
+          {['Malá práca / oprava', 'Rekonštrukcia'].map((label, i) => (
+            <button type="button" class:list={['chip', { on: i === 0 }]} data-lead={i} aria-pressed={i === 0 ? 'true' : 'false'} style="min-height:48px;padding:0 22px;font-size:14px;font-weight:600">{label}</button>
+          ))}
+        </div>
+        <input type="hidden" name="type" id="lead-type" value="small_work" />
+      </div>
+      <div><label for="f1" class="flabel">MENO</label><input id="f1" name="name" class="fld" type="text" autocomplete="name" required /></div>
+      <div><label for="f2" class="flabel">TELEFÓN</label><input id="f2" name="phone" class="fld" type="tel" autocomplete="tel" required /></div>
+      <div><label for="f6" class="flabel">E-MAIL</label><input id="f6" name="email" class="fld" type="email" autocomplete="email" /></div>
+      <div><label for="f4" class="flabel">LOKALITA</label><input id="f4" name="address" class="fld" type="text" placeholder="napr. Petržalka, Pezinok" /></div>
+      <div><label for="f3" class="flabel">REMESLO</label>
+        <select id="f3" name="trade" class="fld">
+          {['Kompletná rekonštrukcia', 'Kúpeľňa / WC', 'Elektroinštalácia', 'Vodoinštalácia', 'Klimatizácia', 'Hodinový majster', 'Nábytok na mieru', 'Komerčný priestor'].map((o) => <option>{o}</option>)}
+        </select>
+      </div>
+      <div><label for="f7" class="flabel">PREFEROVANÝ TERMÍN</label><input id="f7" name="preferred_date" class="fld" type="date" /><span class="fhint">Záväzným sa stáva až po potvrdení manažérom.</span></div>
+      <div style="grid-column:1 / -1"><label for="f5" class="flabel">ČO TREBA UROBIŤ</label><textarea id="f5" name="description" class="fld" rows="3" style="resize:vertical"></textarea></div>
+      <div style="grid-column:1 / -1"><label for="f8" class="flabel">FOTKY (VOLITEĽNÉ, MAX 5)</label><input id="f8" name="photos" class="fld" type="file" accept="image/*" multiple style="font-size:14px" /><span class="fhint">Fotka priestoru nám ušetrí jednu obhliadku navyše.</span></div>
+      <div style="grid-column:1 / -1;display:flex;gap:12px;align-items:flex-start">
+        <input id="f9" name="consent" type="checkbox" required style="width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:#2f7a2b" />
+        <label for="f9" style="font-size:13px;line-height:1.6;color:var(--ink-muted)">Súhlasím so spracovaním osobných údajov na účel vybavenia dopytu. <a href="/gdpr" style="color:var(--green-t);border-bottom:1px solid currentColor">Ochrana osobných údajov</a></label>
+      </div>
+      <div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:20px">
+        <button type="submit" class="btn btn--pri" style="border:0">Odoslať dopyt</button>
+        <span id="lead-sent" role="status" hidden style="font-size:14px;line-height:1.6">Ďakujeme. Ozveme sa do 4 hodín v pracovnom čase (Po–Pi 8:30–17:00).</span>
+      </div>
+    </form>
   </div>
-</footer>
+</section>
+
+<SiteFooter />
 
 <!-- ASISTENT -->
-<div style="position:fixed;right:20px;bottom:20px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px">
-  <div id="chat" role="dialog" aria-label="S čím pomôžeme?" hidden class="panel" style={`width:min(340px, calc(100vw - 40px));border-top:3px solid ${BRAND};box-shadow:0 18px 48px rgba(0,0,0,0.55)`}>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(238,240,243,0.1)">
-      <span style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:0.14em;color:rgba(238,240,243,0.7)">
-        <span style={`width:7px;height:7px;border-radius:50%;background:${BRAND}`} aria-hidden="true"></span>
-        ASISTENT · ODPOVEDÁ AI
-      </span>
-      <button type="button" id="chat-close" aria-label="Zavrieť" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:rgba(238,240,243,0.7);cursor:pointer">
+<div style="position:fixed;right:max(16px, env(safe-area-inset-right, 0px));bottom:max(16px, env(safe-area-inset-bottom, 0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+  <div id="chat" role="dialog" aria-label="S čím pomôžeme?" hidden class="panel" style="width:min(340px, calc(100vw - 32px));border-top:3px solid var(--green);box-shadow:0 12px 32px rgba(21,32,42,0.18)">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)">
+      <span style="display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--ink-muted)">ASISTENT · ODPOVEDÁ AI</span>
+      <button type="button" id="chat-close" aria-label="Zavrieť" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:var(--ink-muted);cursor:pointer">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
       </button>
     </div>
-    <div id="chat-msgs" style="padding:16px 18px;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px"></div>
-    <div id="chat-chips" style="display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px">
-      {CHIPS.map((c) => <button type="button" class="tab chat-chip" style="min-height:36px;padding:0 14px;background:transparent;border:1px solid rgba(238,240,243,0.18);color:rgba(238,240,243,0.8);font-size:12px;cursor:pointer">{c}</button>)}
+    <div id="chat-msgs" style="padding:16px;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px"></div>
+    <div id="chat-chips" style="display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px">
+      {CHIPS.map((c) => <button type="button" class="chip chat-chip" style="min-height:36px;padding:0 14px;font-size:12px">{c}</button>)}
     </div>
-    <div id="chat-cal" hidden style="padding:0 18px 14px">
+    <div id="chat-cal" hidden style="padding:0 16px 14px">
       <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px">
-        <span style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:rgba(238,240,243,0.7)">VYBERTE TERMÍN</span>
-        <span style="font-size:11px;color:rgba(238,240,243,0.45)">aj viac dní</span>
+        <span style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--ink-muted)">VYBERTE TERMÍN</span>
+        <span style="font-size:11px;color:var(--ink-muted)">aj viac dní</span>
       </div>
       <div id="cal-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px"></div>
       <div id="cal-slots" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px"></div>
-      <p style={`margin:12px 0 0;font-size:11px;line-height:1.6;color:rgba(238,240,243,0.6);background:rgba(13,18,21,0.5);border-left:2px solid ${BRAND};border-radius:0 10px 10px 0;padding:10px 12px`}>Termín potvrdí manažér — až jeho potvrdením sa objednávka stáva záväznou. Voľné dni sú orientačné. [UKÁŽKOVÁ DOSTUPNOSŤ — naživo sa načíta z kalendára tímu]</p>
-      <p id="cal-summary" hidden style="margin:10px 0 0;font-size:13px;line-height:1.5;color:#EEF0F3"></p>
+      <p style="margin:12px 0 0;font-size:11px;line-height:1.6;color:var(--ink-muted);background:var(--paper-alt);border-left:2px solid var(--green);padding:10px 12px">Termín potvrdí manažér, až potom je objednávka záväzná. Voľné dni sú orientačné. [UKÁŽKOVÁ DOSTUPNOSŤ — naživo sa načíta z kalendára tímu]</p>
+      <p id="cal-summary" hidden style="margin:10px 0 0;font-size:13px;line-height:1.5"></p>
     </div>
-    <div id="chat-actions" hidden style="display:flex;flex-direction:column;gap:8px;padding:0 18px 14px">
-      <button type="button" class="btn ghost" id="cal-toggle" style="justify-content:center;min-height:46px;padding:0 18px;font-size:14px">
+    <div id="chat-actions" hidden style="display:flex;flex-direction:column;gap:8px;padding:0 16px 14px">
+      <button type="button" class="btn btn--sec" id="cal-toggle" style="justify-content:center;min-height:46px;padding:0 18px">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
         <span id="cal-toggle-label">Vybrať termín</span>
       </button>
-      <a id="chat-wa" href="https://wa.me/421948536398" class="btn" style="justify-content:center;min-height:46px;padding:0 18px;background:#25D366;color:#0D1215;font-weight:600;font-size:14px"><Fragment set:html={waIcon} /> Pokračovať cez WhatsApp</a>
-      <a href="#dopyt" id="chat-to-form" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;border:1px solid rgba(238,240,243,0.22);color:#EEF0F3;font-size:13px;font-weight:600;letter-spacing:0.06em">Vyplniť formulár dopytu</a>
+      <a id="chat-wa" href="https://wa.me/421948536398" class="btn btn--pri" style="justify-content:center;min-height:46px;padding:0 18px"><Fragment set:html={waIcon} /> Pokračovať cez WhatsApp</a>
+      <a href="#dopyt" id="chat-to-form" class="more" style="justify-content:center;align-self:center">Vyplniť formulár dopytu</a>
     </div>
-    <form id="chat-form" style="display:flex;gap:8px;align-items:center;padding:12px 14px;border-top:1px solid rgba(238,240,243,0.1)">
+    <form id="chat-form" style="display:flex;gap:8px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)">
       <label for="chatin" class="sr-only">Napíšte správu asistentovi</label>
-      <input id="chatin" type="text" autocomplete="off" placeholder="Napíšte, s čím potrebujete pomôcť…" style="flex:1;min-width:0;min-height:44px;padding:0 14px;background:rgba(13,18,21,0.5);border:1px solid rgba(238,240,243,0.16);border-radius:999px;color:#EEF0F3;font:400 14px Montserrat,sans-serif" />
-      <button type="submit" aria-label="Odoslať správu" style={`width:44px;height:44px;flex:none;border-radius:50%;background:${BRAND};color:#0D1215;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center`}>
+      <input id="chatin" type="text" autocomplete="off" placeholder="Napíšte, s čím potrebujete pomôcť…" style="flex:1;min-width:0;min-height:44px;padding:0 14px;background:var(--paper);border:1px solid var(--line);border-radius:999px;color:var(--ink);font:400 14px Montserrat,sans-serif" />
+      <button type="submit" aria-label="Odoslať správu" style="width:44px;height:44px;flex:none;border-radius:50%;background:var(--green);color:#0d1215;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
       </button>
     </form>
-    <div style="border-top:1px solid rgba(238,240,243,0.1);padding:14px 18px">
-      <a href="tel:+421948536398" style="display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:600;color:#EEF0F3"><Fragment set:html={phoneIcon(16, BRAND)} /> Radšej voláte? +421 948 536 398</a>
-      <span style="display:block;font-size:11px;line-height:1.5;color:rgba(238,240,243,0.45);margin-top:2px">Po–Pi 8:30–17:00 · odpovedáme do 4 hodín v pracovnom čase</span>
+    <div style="border-top:1px solid var(--line);padding:12px 16px">
+      <a href="tel:+421948536398" style="display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:600"><Fragment set:html={phoneIcon(16)} /> Radšej voláte? +421 948 536 398</a>
+      <span style="display:block;font-size:11px;line-height:1.5;color:var(--ink-muted)">Po–Pi 8:30–17:00 · odpovedáme do 4 hodín v pracovnom čase</span>
     </div>
   </div>
 
   <div style="display:flex;align-items:center;gap:10px">
-    <a href="tel:+421948536398" class="btn" aria-label="Zavolajte nám na +421 948 536 398" style="width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:#EEF0F3;color:#0D1215;box-shadow:0 8px 24px rgba(0,0,0,0.45)"><Fragment set:html={phoneIcon(22)} /></a>
-    <button type="button" class="btn" id="chat-toggle" aria-expanded="false" style={`min-height:56px;padding:0 22px;background:${BRAND};color:#0D1215;border:0;font-weight:600;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,0.45)`}>
+    <a href="tel:+421948536398" class="btn" aria-label="Zavolajte nám na +421 948 536 398" style="width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:var(--paper);border-color:var(--line);color:var(--ink);box-shadow:0 6px 18px rgba(21,32,42,0.16)"><Fragment set:html={phoneIcon(22)} /></a>
+    <button type="button" class="btn btn--pri" id="chat-toggle" aria-expanded="false" style="min-height:56px;padding:0 22px;border:0;box-shadow:0 6px 18px rgba(21,32,42,0.16)">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.3-.6L3 21l1.8-5.2A8.3 8.3 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"></path></svg>
       <span id="chat-toggle-label">S čím pomôžeme?</span>
     </button>
@@ -499,18 +352,11 @@ const marquee = Array.from({ length: 4 });
 </div>
 </BaseLayout>
 
-
 <script>
-  import { TRADES, STEPS, JOBS, BRAND, answer } from '../data/home';
+  import { answer } from '../data/home';
 
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function restartSwap(el: HTMLElement) {
-    el.classList.remove('swap');
-    void el.offsetWidth;
-    el.classList.add('swap');
-  }
 
   // Intro
   const intro = document.getElementById('intro');
@@ -526,122 +372,29 @@ const marquee = Array.from({ length: 4 });
     $('intro-skip').addEventListener('click', closeIntro);
   }
 
-  // Hero slides
-  const slides = document.querySelectorAll<HTMLElement>('.hero-slide');
-  let slide = 0;
-  if (!reduce) {
-    setInterval(() => {
-      slide = (slide + 1) % slides.length;
-      slides.forEach((s, i) => (s.style.opacity = i === slide ? '1' : '0'));
-    }, 6000);
+  // Hero video: len na väčšej obrazovke a bez obmedzenia pohybu. Na mobile ostáva poster.
+  if (!reduce && window.matchMedia('(min-width: 901px)').matches) {
+    const video = document.createElement('video');
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.autoplay = true;
+    video.preload = 'auto';
+    video.poster = '/media/hero-v2-poster.jpg';
+    video.setAttribute('aria-label', '3D animácia: od pôdorysu po odovzdanie na kľúč');
+    video.src = '/media/hero-v2.mp4';
+    $('hero-media').append(video);
+    video.play()?.catch(() => video.remove());
   }
 
-  // Menu
-  const burger = $('burger');
-  burger.addEventListener('click', () => {
-    const open = $('navlinks').classList.toggle('open');
-    burger.setAttribute('aria-expanded', String(open));
-  });
-
-  // Small jobs
-  document.querySelectorAll<HTMLButtonElement>('[data-job]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const j = JOBS[Number(btn.dataset.job)];
-      document.querySelectorAll('[data-job]').forEach((b) => {
-        b.classList.toggle('on', b === btn);
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      $('job-price').textContent = j.price;
-      $('job-label').textContent = j.priceLabel;
-      $('job-note').textContent = j.note;
-      $('job-cta-text').textContent = j.cta;
-      $<HTMLAnchorElement>('job-cta').href = j.href;
-    });
-  });
-
-  // Main video
-  $('replay-video').addEventListener('click', () => {
-    const v = $<HTMLVideoElement>('main-video');
-    v.currentTime = 0;
-    v.muted = true;
-    v.play()?.catch(() => {});
-  });
-
-  // Trades + before/after
+  // Pred / po
   const range = $<HTMLInputElement>('ba');
-  const setPos = (pos: number) => {
-    $('ba-after').style.clipPath = `inset(0 0 0 ${pos}%)`;
-    $('ba-handle').style.left = pos + '%';
-  };
-  range.addEventListener('input', () => setPos(Number(range.value)));
-
-  document.querySelectorAll<HTMLButtonElement>('[data-trade]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const t = TRADES[Number(btn.dataset.trade)];
-      document.querySelectorAll('[data-trade]').forEach((b) => {
-        b.classList.toggle('on', b === btn);
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      $('trade-title').style.color = t.ink;
-      $('trade-panel').style.borderTopColor = t.accent;
-      const logo = $<HTMLImageElement>('trade-logo');
-      logo.src = t.logo;
-      logo.alt = t.brand;
-      $('trade-tagline').textContent = t.tagline;
-      const ul = $('trade-tasks');
-      ul.replaceChildren(...t.tasks.map((label, j) => {
-        const li = document.createElement('li');
-        li.className = 'task';
-        const n = document.createElement('span');
-        n.className = 'task-n';
-        n.style.color = t.ink;
-        n.textContent = '0' + (j + 1);
-        const l = document.createElement('span');
-        l.textContent = label;
-        li.append(n, l);
-        return li;
-      }));
-      $('trade-shield').setAttribute('stroke', t.ink);
-      $('trade-guarantee').textContent = t.guarantee;
-      const link = $<HTMLAnchorElement>('trade-link');
-      link.href = t.href;
-      link.style.color = t.ink;
-      $('trade-case').textContent = t.caseLabel;
-      $<HTMLImageElement>('ba-before').src = t.before;
-      $<HTMLImageElement>('ba-after-img').src = t.after;
-      $('trade-place').textContent = t.place;
-      range.value = '50';
-      setPos(50);
-      restartSwap($('trade-body'));
-    });
+  range.addEventListener('input', () => {
+    $('ba-after').style.clipPath = `inset(0 0 0 ${range.value}%)`;
+    $('ba-handle').style.left = range.value + '%';
   });
 
-  // Steps
-  let step = 0;
-  let auto = true;
-  const stepBtns = document.querySelectorAll<HTMLButtonElement>('[data-step]');
-  const renderStep = () => {
-    const s = STEPS[step];
-    stepBtns.forEach((b, i) => {
-      b.style.opacity = i <= step ? '1' : '0.38';
-      b.setAttribute('aria-pressed', String(i === step));
-    });
-    $('steps-progress').style.width = ((step + 1) / 4) * 100 + '%';
-    const num = $('step-num');
-    num.textContent = '0' + (step + 1);
-    num.style.color = s.ink;
-    $('step-title').textContent = s.title;
-    $('step-text').textContent = s.text;
-    $('step-out').textContent = s.out;
-    $('steps-play-label').textContent = auto ? 'Prehráva sa…' : 'Prehrať postup';
-    restartSwap($('step-detail'));
-  };
-  stepBtns.forEach((b, i) => b.addEventListener('click', () => { step = i; auto = false; renderStep(); }));
-  $('steps-play').addEventListener('click', () => { step = 0; auto = true; renderStep(); });
-  if (reduce) { auto = false; $('steps-play-label').textContent = 'Prehrať postup'; }
-  setInterval(() => { if (auto) { step = (step + 1) % 4; renderStep(); } }, 3400);
-
-  // Lead form
+  // Formulár dopytu
   const leadValues = ['small_work', 'renovation'];
   document.querySelectorAll<HTMLButtonElement>('[data-lead]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -657,9 +410,9 @@ const marquee = Array.from({ length: 4 });
     $('lead-sent').hidden = false;
   });
 
-  // Assistant
+  // Asistent
   type Msg = { who: 'bot' | 'me'; text: string };
-  const msgs: Msg[] = [{ who: 'bot', text: 'Dobrý deň. Som automatický asistent Profi Prerábky Team. Napíšte mi, s čím potrebujete pomôcť — alebo si vyberte z možností nižšie.' }];
+  const msgs: Msg[] = [{ who: 'bot', text: 'Dobrý deň. Som automatický asistent Profi Prerábky Team. Napíšte mi, s čím potrebujete pomôcť, alebo si vyberte z možností nižšie.' }];
   const pickedDays: string[] = [];
   const pickedSlots: string[] = [];
   let calOpen = false;
@@ -680,8 +433,8 @@ const marquee = Array.from({ length: 4 });
       wrap.style.cssText = 'display:flex;justify-content:' + (m.who === 'me' ? 'flex-end' : 'flex-start');
       const b = document.createElement('div');
       b.style.cssText = m.who === 'me'
-        ? `max-width:84%;padding:10px 14px;border-radius:14px 14px 4px 14px;background:${BRAND};color:#0D1215;font-size:14px;line-height:1.5`
-        : 'max-width:88%;padding:10px 14px;border-radius:14px 14px 14px 4px;background:rgba(13,18,21,0.55);box-shadow:inset 0 0 0 1px rgba(228,237,241,0.1);color:#EEF0F3;font-size:14px;line-height:1.55';
+        ? 'max-width:84%;padding:10px 14px;background:#51ae4b;color:#0d1215;font-size:14px;line-height:1.5'
+        : 'max-width:88%;padding:10px 14px;background:#eef2f4;color:#15202a;font-size:14px;line-height:1.55';
       b.textContent = m.text;
       wrap.append(b);
       return wrap;
@@ -711,7 +464,7 @@ const marquee = Array.from({ length: 4 });
     renderMsgs();
   }
 
-  const calBase = 'font-family:Montserrat,sans-serif;min-height:34px;padding:0;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid ';
+  const calBase = 'font-family:Montserrat,sans-serif;min-height:34px;padding:0;font-size:12px;font-weight:600;cursor:pointer;border:1px solid ';
   function renderCal() {
     const grid = $('cal-grid');
     const now = new Date();
@@ -719,14 +472,11 @@ const marquee = Array.from({ length: 4 });
     const lead = (first.getDay() + 6) % 7;
     const nodes: HTMLElement[] = ['Po', 'Ut', 'St', 'Št', 'Pi', 'So', 'Ne'].map((h) => {
       const s = document.createElement('span');
-      s.style.cssText = 'text-align:center;font-size:10px;color:rgba(238,240,243,0.4);padding:2px 0';
+      s.style.cssText = 'text-align:center;font-size:10px;color:#5b6b76;padding:2px 0';
       s.textContent = h;
       return s;
     });
-    for (let i = 0; i < lead; i++) {
-      const s = document.createElement('span');
-      nodes.push(s);
-    }
+    for (let i = 0; i < lead; i++) nodes.push(document.createElement('span'));
     for (let i = 0; i < 28; i++) {
       const d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + i);
       const key = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -739,12 +489,12 @@ const marquee = Array.from({ length: 4 });
       b.setAttribute('aria-label', d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + (busy ? '— obsadené' : '— voľné'));
       if (busy) {
         b.disabled = true;
-        b.style.cssText = calBase + 'transparent;background:transparent;color:rgba(238,240,243,0.22);cursor:not-allowed;text-decoration:line-through';
+        b.style.cssText = calBase + 'transparent;background:transparent;color:#aab6be;cursor:not-allowed;text-decoration:line-through';
       } else {
         b.setAttribute('aria-pressed', String(on));
         b.style.cssText = on
-          ? calBase + BRAND + ';background:' + BRAND + ';color:#0D1215'
-          : calBase + 'rgba(238,240,243,0.18);background:transparent;color:rgba(238,240,243,0.85)';
+          ? calBase + '#51ae4b;background:#51ae4b;color:#0d1215'
+          : calBase + '#d4dde2;background:#fff;color:#15202a';
         b.addEventListener('click', () => {
           const idx = pickedDays.indexOf(key);
           if (idx >= 0) pickedDays.splice(idx, 1); else pickedDays.push(key);
@@ -763,7 +513,7 @@ const marquee = Array.from({ length: 4 });
       b.textContent = label;
       b.setAttribute('aria-pressed', String(on));
       b.style.cssText = 'font-family:Montserrat,sans-serif;min-height:34px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid '
-        + (on ? BRAND + ';background:' + BRAND + ';color:#0D1215' : 'rgba(238,240,243,0.18);background:transparent;color:rgba(238,240,243,0.8)');
+        + (on ? '#51ae4b;background:#51ae4b;color:#0d1215' : '#d4dde2;background:#fff;color:#33424d');
       b.addEventListener('click', () => {
         const idx = pickedSlots.indexOf(label);
         if (idx >= 0) pickedSlots.splice(idx, 1); else pickedSlots.push(label);

@@ -12,26 +12,26 @@ const TRADES = ['Kompletná rekonštrukcia', 'Kúpeľňa / WC', 'Elektroinštal�
 
 <section style="padding:clamp(56px,7vw,88px) clamp(20px,5vw,64px) clamp(40px,5vw,64px);max-width:1320px;margin:0 auto">
   <nav class="crumbs" aria-label="Omrvinky"><a href="/">Úvod</a> · Kontakt</nav>
-  <h1 class="sub-h1">Povedzte nám,<br /><span class="dline" style={`color:${BRAND}`}>čo potrebujete.</span></h1>
+  <h1 class="sub-h1">Povedzte nám,<br /><span class="dline" style={`color:var(--green-t)`}>čo potrebujete.</span></h1>
 </section>
 
 <section style="padding:0 clamp(20px,5vw,64px) clamp(64px,8vw,104px);max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px">
   <div class="rv" style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:28px">
     <div style="display:flex;flex-direction:column;gap:14px">
-      <a href="tel:+421948536398" class="btn" style="display:flex;gap:14px;min-height:60px;padding:0 22px;background:#EEF0F3;color:#0D1215;font-weight:600;font-size:16px"><Fragment set:html={phoneIcon} /> +421 948 536 398</a>
-      <a href="https://wa.me/421948536398" class="btn" style="display:flex;gap:14px;min-height:60px;padding:0 22px;background:#25D366;color:#0D1215;font-weight:600;font-size:16px"><Fragment set:html={waIcon} /> Napísať na WhatsApp</a>
-      <a href="mailto:info@profiprerabkyteam.sk" class="btn" style="display:flex;gap:14px;min-height:60px;padding:0 22px;border:1px solid rgba(238,240,243,0.3);font-weight:500;font-size:15px"><Fragment set:html={mailIcon} /> info@profiprerabkyteam.sk</a>
+      <a href="tel:+421948536398" class="btn" style="display:flex;gap:14px;min-height:60px;padding:0 22px;background:var(--green);color:#0D1215;font-weight:600;font-size:16px"><Fragment set:html={phoneIcon} /> +421 948 536 398</a>
+      <a href="https://wa.me/421948536398" class="btn" style="display:flex;gap:14px;min-height:60px;padding:0 22px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:16px"><Fragment set:html={waIcon} /> Napísať na WhatsApp</a>
+      <a href="mailto:info@profiprerabkyteam.sk" class="btn" style="display:flex;gap:14px;min-height:60px;padding:0 22px;border:1px solid var(--line);font-weight:500;font-size:15px"><Fragment set:html={mailIcon} /> info@profiprerabkyteam.sk</a>
     </div>
-    <dl style="margin:0;display:flex;flex-direction:column;border-top:1px solid rgba(238,240,243,0.12)">
+    <dl style="margin:0;display:flex;flex-direction:column;border-top:1px solid var(--line)">
       <div class="dl-row"><dt class="flabel">HODINY</dt><dd>Po–Pi 8:30–17:00</dd></div>
-      <div class="dl-row"><dt class="flabel">ODPOVEĎ</dt><dd>Do 2–4 hodín v pracovnom čase.<br /><span style="color:rgba(238,240,243,0.6)">Cenová ponuka podľa rozsahu do 1–10 pracovných dní.</span></dd></div>
-      <div class="dl-row"><dt class="flabel">PROJEKTY</dt><dd>Števo Fuzy a Jakub Kleberc<br /><span style="color:rgba(238,240,243,0.6)">Dopyty a komunikáciu vybavuje Jakub.</span></dd></div>
-      <div class="dl-row" style="border-bottom:0"><dt class="flabel">OBLASŤ</dt><dd>Bratislava a okolie — Pezinok, Devín, Devínska Nová Ves, Ivanka pri Dunaji, Zálesie. [DOPLNIŤ ĎALŠIE OBCE]<br /><span style="color:rgba(238,240,243,0.6)">Mimo Bratislavy je výjazd aj obhliadka od 80 € podľa vzdialenosti alebo dohody — doprava je v tom už zarátaná.</span></dd></div>
+      <div class="dl-row"><dt class="flabel">ODPOVEĎ</dt><dd>Do 2–4 hodín v pracovnom čase.<br /><span style="color:var(--ink-soft)">Cenová ponuka podľa rozsahu do 1–10 pracovných dní.</span></dd></div>
+      <div class="dl-row"><dt class="flabel">PROJEKTY</dt><dd>Števo Fuzy a Jakub Kleberc<br /><span style="color:var(--ink-soft)">Dopyty a komunikáciu vybavuje Jakub.</span></dd></div>
+      <div class="dl-row" style="border-bottom:0"><dt class="flabel">OBLASŤ</dt><dd>Bratislava a okolie — Pezinok, Devín, Devínska Nová Ves, Ivanka pri Dunaji, Zálesie. [DOPLNIŤ ĎALŠIE OBCE]<br /><span style="color:var(--ink-soft)">Mimo Bratislavy je výjazd aj obhliadka od 80 € podľa vzdialenosti alebo dohody — doprava je v tom už zarátaná.</span></dd></div>
     </dl>
-    <div style="height:220px;border:1px dashed rgba(238,240,243,0.25);display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0.2em;color:rgba(238,240,243,0.5)">[MAPA PÔSOBNOSTI]</div>
+    <div style="height:220px;border:1px dashed var(--ink-muted);display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0.2em;color:var(--ink-muted)">[MAPA PÔSOBNOSTI]</div>
   </div>
 
-  <form id="contact-form" class="rv panel" style={`flex:999 1 560px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:26px 32px;align-content:start;border-radius:16px;border-top:3px solid ${BRAND};padding:clamp(28px,3.4vw,44px)`}>
+  <form id="contact-form" class="rv panel" style={`flex:999 1 560px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:26px 32px;align-content:start;border-radius:0;border-top:3px solid ${BRAND};padding:clamp(28px,3.4vw,44px)`}>
     <div style="grid-column:1 / -1">
       <span class="flabel" style="display:block;margin-bottom:14px">O ČO IDE</span>
       <div role="group" aria-label="Typ zákazky" style="display:flex;flex-wrap:wrap;gap:10px">
@@ -51,24 +51,24 @@ const TRADES = ['Kompletná rekonštrukcia', 'Kúpeľňa / WC', 'Elektroinštal�
     <div style="grid-column:1 / -1"><label for="k8" class="flabel">FOTKY (VOLITEĽNÉ, MAX 5)</label><input id="k8" name="photos" class="fld" type="file" accept="image/*" multiple style="font-size:14px" /><span class="fhint">Fotka priestoru nám často ušetrí jednu obhliadku.</span></div>
     <div style="grid-column:1 / -1;display:flex;gap:12px;align-items:flex-start">
       <input id="k9" name="consent" type="checkbox" required style="width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:#51AE4B" />
-      <label for="k9" style="font-size:13px;line-height:1.6;color:rgba(238,240,243,0.7)">Súhlasím so spracovaním osobných údajov na účel vybavenia dopytu. <a href="/gdpr" style={`color:${BRAND}`}>Ochrana osobných údajov</a></label>
+      <label for="k9" style="font-size:13px;line-height:1.6;color:var(--ink-soft)">Súhlasím so spracovaním osobných údajov na účel vybavenia dopytu. <a href="/gdpr" style={`color:var(--green-t)`}>Ochrana osobných údajov</a></label>
     </div>
     <div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:20px">
       <button type="submit" class="btn" style={`min-height:54px;padding:0 32px;background:${BRAND};color:#0D1215;border:0;font-weight:700;font-size:14px;letter-spacing:0.08em`}>Odoslať dopyt</button>
-      <span id="contact-sent" role="status" hidden style="font-size:14px;line-height:1.6;color:rgba(238,240,243,0.85);max-width:360px">Ďakujeme. Ozveme sa vám do 4 hodín v pracovnom čase (Po–Pi 8:30–17:00).</span>
+      <span id="contact-sent" role="status" hidden style="font-size:14px;line-height:1.6;color:var(--ink);max-width:360px">Ďakujeme. Ozveme sa vám do 4 hodín v pracovnom čase (Po–Pi 8:30–17:00).</span>
     </div>
-    <p style="grid-column:1 / -1;margin:0;font-size:11px;line-height:1.7;color:rgba(238,240,243,0.4)">Formulár je chránený proti spamu. Dopyt sa ukladá do nášho systému a notifikácia ide priamo Jakubovi.</p>
+    <p style="grid-column:1 / -1;margin:0;font-size:11px;line-height:1.7;color:var(--ink-muted)">Formulár je chránený proti spamu. Dopyt sa ukladá do nášho systému a notifikácia ide priamo Jakubovi.</p>
   </form>
 </section>
 
 <section style="padding:0 clamp(20px,5vw,64px) clamp(64px,8vw,104px);max-width:1320px;margin:0 auto">
-  <div style="background:linear-gradient(180deg,#3a5768 0%,#2a4150 100%);border-radius:14px;box-shadow:0 0 0 1px rgba(228,237,241,0.14),0 24px 60px rgba(0,0,0,0.38);padding:clamp(28px,3.4vw,44px);display:flex;flex-wrap:wrap;gap:40px">
+  <div class="deep" style="border-radius:0;padding:clamp(28px,3.4vw,44px);display:flex;flex-wrap:wrap;gap:40px">
     <div style="flex:1 1 260px">
-      <p class="eyebrow" style="margin:0 0 10px;color:rgba(238,240,243,0.7)">FAKTURAČNÉ ÚDAJE</p>
+      <p class="eyebrow" style="margin:0 0 10px;color:var(--ink-soft)">FAKTURAČNÉ ÚDAJE</p>
       <p style="margin:0;font-size:15px;line-height:1.8">Pressburg Team s.r.o.<br />Žltá 2A, 851 07 Bratislava – Petržalka<br />IČO 55330703 · DIČ [DOPLNIŤ] · IČ DPH [DOPLNIŤ]<br />Zapísaná v OR [SÚD, ODDIEL, VLOŽKA]</p>
     </div>
     <div style="flex:1 1 260px">
-      <p class="eyebrow" style="margin:0 0 10px;color:rgba(238,240,243,0.7)">ZNAČKY TÍMU</p>
+      <p class="eyebrow" style="margin:0 0 10px;color:var(--ink-soft)">ZNAČKY TÍMU</p>
       <p style="margin:0;font-size:15px;line-height:1.8">Profi Prerábky — prerábky na kľúč<br />Pán Elektrikár — elektroinštalácie<br />Pán Vodár — vodoinštalácie<br />Stolárstvo Pressburg — nábytok na mieru</p>
     </div>
   </div>
@@ -77,7 +77,7 @@ const TRADES = ['Kompletná rekonštrukcia', 'Kúpeľňa / WC', 'Elektroinštal�
 </SubLayout>
 
 <style is:global>
-  .dl-row { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid rgba(238,240,243,0.08); }
+  .dl-row { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .dl-row dt { flex: none; width: 120px; }
   .dl-row dd { margin: 0; font-size: 15px; line-height: 1.6; }
 </style>

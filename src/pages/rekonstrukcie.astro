@@ -44,21 +44,21 @@ const extra = ['Materiál a obklady', 'Sanita, batérie, svietidlá', 'Spotrebi�
 <SubLayout title="Rekonštrukcie na kľúč – Profi Prerábky Team" description="Rekonštrukcie bytov, domov, kancelárií a kúpeľní v Bratislave. Jedna zmluva, jeden harmonogram, štyri remeslá z jedného tímu." current="/rekonstrukcie">
 
 <section style="position:relative;padding:clamp(56px,7vw,96px) clamp(20px,5vw,64px) clamp(48px,6vw,72px);overflow:hidden">
-  <div aria-hidden="true" style="position:absolute;inset:0;background:url(/foto/ruzinov-kuchyna-obyvacka/01.jpg) center / cover;opacity:0.22"></div>
-  <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,#0D1215 10%,rgba(13,18,21,0.6) 70%,rgba(13,18,21,0.9) 100%)"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:url(/foto/ruzinov-kuchyna-obyvacka/01.jpg) center / cover;opacity:0.18"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,#fff 10%,rgba(255,255,255,0.7) 70%,rgba(255,255,255,0.9) 100%)"></div>
   <div style="position:relative;max-width:1240px;margin:0 auto">
     <nav class="crumbs" aria-label="Omrvinky"><a href="/">Úvod</a> · Rekonštrukcie</nav>
-    <h1 style="margin:0;font-weight:600;font-size:min(9.4vw, clamp(36px,5.6vw,72px));line-height:1.04;letter-spacing:-0.025em;max-width:920px">Rekonštrukcia na kľúč.<br /><span class="dline" style={`color:${BRAND}`}>Jedna zmluva, jeden harmonogram.</span></h1>
-    <p style="margin:28px 0 0;font-size:17px;line-height:1.7;color:rgba(238,240,243,0.75);max-width:640px">Murár, elektrikár, vodár aj stolár sú z jedného tímu. Vy voláte jednému človeku — on rieši poradie remesiel, materiál aj termíny.</p>
+    <h1 style="margin:0;font-weight:600;font-size:min(9.4vw, clamp(36px,5.6vw,72px));line-height:1.04;letter-spacing:-0.025em;max-width:920px">Rekonštrukcia na kľúč.<br /><span class="dline" style={`color:var(--green-t)`}>Jedna zmluva, jeden harmonogram.</span></h1>
+    <p style="margin:28px 0 0;font-size:17px;line-height:1.7;color:var(--ink-soft);max-width:640px">Murár, elektrikár, vodár aj stolár sú z jedného tímu. Vy voláte jednému človeku — on rieši poradie remesiel, materiál aj termíny.</p>
     <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:36px">
       <a href="/kontakt" class="btn" style={`min-height:52px;padding:0 28px;background:${BRAND};color:#0D1215;font-weight:600;font-size:14px`}>Objednať obhliadku <Fragment set:html={arrow} /></a>
-      <a href="/realizacie" class="btn" style="min-height:52px;padding:0 24px;border:1px solid rgba(238,240,243,0.35);font-weight:500;font-size:14px">Pozrieť realizácie</a>
+      <a href="/realizacie" class="btn" style="min-height:52px;padding:0 24px;border:1px solid var(--line);font-weight:500;font-size:14px">Pozrieť realizácie</a>
     </div>
   </div>
 </section>
 
 <section style="padding:clamp(56px,7vw,96px) clamp(20px,5vw,64px);max-width:1240px;margin:0 auto">
-  <p class="rv kicker" style={`margin:0 0 24px;color:${BRAND}`}>ČO REKONŠTRUUJEME</p>
+  <p class="rv kicker" style={`margin:0 0 24px;color:var(--green-t)`}>ČO REKONŠTRUUJEME</p>
   <div class="rv" role="group" aria-label="Typ rekonštrukcie" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px">
     {TYPES.map((t, i) => (
       <button type="button" class:list={['tab', 'chip', { on: i === 0 }]} data-type={i} aria-pressed={i === 0 ? 'true' : 'false'} style="min-height:52px;padding:0 26px;font-size:15px;font-weight:600">{t.name}</button>
@@ -69,24 +69,24 @@ const extra = ['Materiál a obklady', 'Sanita, batérie, svietidlá', 'Spotrebi�
     <div class="panel" style={`flex:999 1 520px;min-width:0;border-top:3px solid ${BRAND};padding:clamp(28px,3.4vw,44px)`}>
       <div id="type-body" class="swap">
         <h2 id="type-tagline" class="dline" style="font-style:normal;margin:0;font-size:clamp(26px,3vw,34px);line-height:1.2">{t0.tagline}</h2>
-        <p id="type-lead" style="margin:14px 0 26px;font-size:15px;line-height:1.7;color:rgba(238,240,243,0.7);max-width:620px">{t0.lead}</p>
+        <p id="type-lead" style="margin:14px 0 26px;font-size:15px;line-height:1.7;color:var(--ink-soft);max-width:620px">{t0.lead}</p>
         <ul id="type-items" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 32px">
           {t0.items.map((it) => <li class="job-item"><Fragment set:html={check} /><span>{it}</span></li>)}
         </ul>
-        <div style="display:flex;flex-wrap:wrap;gap:28px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(238,240,243,0.12)">
+        <div style="display:flex;flex-wrap:wrap;gap:28px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)">
           <div><span class="kv-l">TRVANIE</span><span id="type-duration" class="kv-v">{t0.duration}</span></div>
           <div><span class="kv-l">CENOVÁ PONUKA</span><span id="type-quote" class="kv-v">{t0.quote}</span></div>
         </div>
       </div>
     </div>
 
-    <div style="flex:1 1 280px;min-width:0;background:linear-gradient(180deg,#3a5768 0%,#2a4150 100%);border-radius:14px;box-shadow:0 0 0 1px rgba(228,237,241,0.14),0 24px 60px rgba(0,0,0,0.38);padding:clamp(28px,3.4vw,40px);display:flex;flex-direction:column;gap:20px">
-      <p class="eyebrow" style="margin:0;color:rgba(238,240,243,0.75)">OBHLIADKA</p>
+    <div class="deep" style="flex:1 1 280px;min-width:0;border-radius:0;padding:clamp(28px,3.4vw,40px);display:flex;flex-direction:column;gap:20px">
+      <p class="eyebrow" style="margin:0;color:var(--ink-soft)">OBHLIADKA</p>
       <span style="font-size:44px;font-weight:600;line-height:1">50 €</span>
-      <span style="font-size:12px;color:rgba(238,240,243,0.6);margin-top:-14px">61,50 € s DPH</span>
-      <p style="margin:0;font-size:15px;line-height:1.7;color:rgba(238,240,243,0.88)">Pri realizácii sa celá odpočíta z ceny. Nacenenie veľkej zákazky je deň práce — preto ju účtujeme, ale ak u nás objednáte, nestojí vás nič.</p>
-      <p style="margin:0;font-size:13px;line-height:1.7;color:rgba(238,240,243,0.7);background:rgba(13,18,21,0.3);padding:14px 16px">Mimo Bratislavy je obhliadka od 80 € — základ, podľa vzdialenosti alebo dohody aj viac. Doprava je v tejto cene už zarátaná.</p>
-      <a href="/kontakt" class="btn" style="margin-top:auto;justify-content:center;min-height:48px;background:#EEF0F3;color:#0D1215;font-weight:600;font-size:14px">Dohodnúť obhliadku</a>
+      <span style="font-size:12px;color:var(--ink-soft);margin-top:-14px">61,50 € s DPH</span>
+      <p style="margin:0;font-size:15px;line-height:1.7;color:var(--ink)">Pri realizácii sa celá odpočíta z ceny. Nacenenie veľkej zákazky je deň práce — preto ju účtujeme, ale ak u nás objednáte, nestojí vás nič.</p>
+      <p style="margin:0;font-size:13px;line-height:1.7;color:var(--ink-soft);background:var(--fill);padding:14px 16px">Mimo Bratislavy je obhliadka od 80 € — základ, podľa vzdialenosti alebo dohody aj viac. Doprava je v tejto cene už zarátaná.</p>
+      <a href="/kontakt" class="btn" style="margin-top:auto;justify-content:center;min-height:48px;background:var(--green);color:#0D1215;font-weight:600;font-size:14px">Dohodnúť obhliadku</a>
     </div>
   </div>
 </section>
@@ -94,12 +94,12 @@ const extra = ['Materiál a obklady', 'Sanita, batérie, svietidlá', 'Spotrebi�
 <section class="light-band" style="padding:clamp(72px,9vw,120px) clamp(20px,5vw,64px)">
   <div style="max-width:1240px;margin:0 auto">
     <p class="kicker" style="margin:0 0 20px;color:#2F4858">PRIEBEH SPOLUPRÁCE</p>
-    <h2 style="margin:0 0 56px;font-weight:600;font-size:clamp(30px,4vw,52px);letter-spacing:-0.02em;line-height:1.08;color:#0D1215">Od prvého telefonátu<br /><span class="dline">po odovzdanie kľúčov.</span></h2>
+    <h2 style="margin:0 0 56px;font-weight:600;font-size:clamp(30px,4vw,52px);letter-spacing:-0.02em;line-height:1.08;color:var(--ink)">Od prvého telefonátu<br /><span class="dline">po odovzdanie kľúčov.</span></h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px">
       {FLOW.map((f, i) => (
-        <div style="border-top:2px solid rgba(13,18,21,0.25);padding-top:20px">
+        <div style="border-top:2px solid var(--line);padding-top:20px">
           <span style="font-size:13px;font-weight:600;letter-spacing:0.1em;color:#2F4858">0{i + 1}</span>
-          <h3 style="margin:12px 0 10px;font-size:19px;font-weight:600;line-height:1.25;color:#0D1215">{f.title}</h3>
+          <h3 style="margin:12px 0 10px;font-size:19px;font-weight:600;line-height:1.25;color:var(--ink)">{f.title}</h3>
           <p style="margin:0;font-size:14px;line-height:1.65;color:#2F4858">{f.text}</p>
         </div>
       ))}
@@ -109,36 +109,36 @@ const extra = ['Materiál a obklady', 'Sanita, batérie, svietidlá', 'Spotrebi�
 
 <section style="padding:clamp(72px,9vw,120px) clamp(20px,5vw,64px);max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px">
   <div class="rv panel" style="padding:clamp(28px,3.4vw,40px)">
-    <p class="eyebrow" style={`margin:0 0 12px;color:${BRAND}`}>ZÁRUKA</p>
-    <h2 class="dline" style="font-style:normal;margin:0 0 24px;font-size:28px;line-height:1.2">Dva roky, desať rokov <span style={`font-style:italic;color:${BRAND}`}>a jedna doživotná.</span></h2>
+    <p class="eyebrow" style={`margin:0 0 12px;color:var(--green-t)`}>ZÁRUKA</p>
+    <h2 class="dline" style="font-style:normal;margin:0 0 24px;font-size:28px;line-height:1.2">Dva roky, desať rokov <span style={`font-style:italic;color:var(--green-t)`}>a jedna doživotná.</span></h2>
     <div class="wr"><span class="wr-n" style="font-size:38px;width:64px">2</span><span class="wr-t">roky na všetky vykonané práce.</span></div>
     <div class="wr" style="padding-top:16px"><span class="wr-n" style="font-size:38px;width:64px">10</span><span class="wr-t">rokov na obklady a dlažby pri splnení podmienok.</span></div>
-    <div style="display:flex;gap:16px;align-items:baseline;padding-top:16px"><span class="wr-n" style={`font-size:38px;width:64px;color:${BRAND}`}>∞</span><span class="wr-t">doživotná garancia kvality remeselnej práce.</span></div>
-    <p style="margin:20px 0 0;font-size:12px;line-height:1.7;color:rgba(238,240,243,0.6);background:rgba(13,18,21,0.4);padding:14px 16px">Podmienky: 10-ročná záruka platí pri použití produktov Sopro a na pevnom, stabilnom podklade. Doživotná garancia sa vzťahuje na vyhotovenie práce — nie na opotrebenie materiálu, zásahy iných firiem ani na provizórne riešenia, ktoré si vyžiada klient. [OVERIŤ ZNENIE S PRÁVNIKOM]</p>
+    <div style="display:flex;gap:16px;align-items:baseline;padding-top:16px"><span class="wr-n" style={`font-size:38px;width:64px;color:var(--green-t)`}>∞</span><span class="wr-t">doživotná garancia kvality remeselnej práce.</span></div>
+    <p style="margin:20px 0 0;font-size:12px;line-height:1.7;color:var(--ink-soft);background:var(--fill);padding:14px 16px">Podmienky: 10-ročná záruka platí pri použití produktov Sopro a na pevnom, stabilnom podklade. Doživotná garancia sa vzťahuje na vyhotovenie práce — nie na opotrebenie materiálu, zásahy iných firiem ani na provizórne riešenia, ktoré si vyžiada klient. [OVERIŤ ZNENIE S PRÁVNIKOM]</p>
   </div>
 
   <div class="rv panel" style="padding:clamp(28px,3.4vw,40px)">
-    <p class="eyebrow" style={`margin:0 0 12px;color:${BRAND}`}>BEZ PREKVAPENÍ</p>
+    <p class="eyebrow" style={`margin:0 0 12px;color:var(--green-t)`}>BEZ PREKVAPENÍ</p>
     <h2 class="dline" style="font-style:normal;margin:0 0 24px;font-size:28px;line-height:1.2">Čo je a čo nie je v cene.</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px">
       <div>
-        <span style={`display:block;font-size:12px;font-weight:600;letter-spacing:0.1em;color:${BRAND};margin-bottom:12px`}>V CENE</span>
-        <ul class="plain-list" style="color:rgba(238,240,243,0.85)">{inPrice.map((x) => <li>{x}</li>)}</ul>
+        <span style={`display:block;font-size:12px;font-weight:600;letter-spacing:0.1em;color:var(--green-t);margin-bottom:12px`}>V CENE</span>
+        <ul class="plain-list" style="color:var(--ink)">{inPrice.map((x) => <li>{x}</li>)}</ul>
       </div>
       <div>
-        <span style="display:block;font-size:12px;font-weight:600;letter-spacing:0.1em;color:rgba(238,240,243,0.6);margin-bottom:12px">ZVLÁŠŤ</span>
-        <ul class="plain-list" style="color:rgba(238,240,243,0.65)">{extra.map((x) => <li>{x}</li>)}</ul>
+        <span style="display:block;font-size:12px;font-weight:600;letter-spacing:0.1em;color:var(--ink-soft);margin-bottom:12px">ZVLÁŠŤ</span>
+        <ul class="plain-list" style="color:var(--ink-soft)">{extra.map((x) => <li>{x}</li>)}</ul>
       </div>
     </div>
-    <p style="margin:22px 0 0;font-size:13px;line-height:1.7;color:rgba(238,240,243,0.6)">Materiál viete kúpiť sami alebo cez nás — v cenovej ponuke je vždy položkovito rozpísaný.</p>
+    <p style="margin:22px 0 0;font-size:13px;line-height:1.7;color:var(--ink-soft)">Materiál viete kúpiť sami alebo cez nás — v cenovej ponuke je vždy položkovito rozpísaný.</p>
   </div>
 </section>
 
 <section style="padding:0 clamp(20px,5vw,64px) clamp(72px,9vw,120px);max-width:1240px;margin:0 auto">
   <div class="panel" style={`border-left:3px solid ${BRAND};padding:clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between`}>
     <div>
-      <h2 style="margin:0;font-weight:600;font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.02em;line-height:1.1">Povedzte nám,<br /><span class="dline" style={`color:${BRAND}`}>čo prerábate.</span></h2>
-      <p style="margin:16px 0 0;font-size:15px;line-height:1.7;color:rgba(238,240,243,0.7);max-width:480px">Prvá odpoveď do 4 hodín v pracovnom čase, cenová ponuka podľa rozsahu do 1–10 pracovných dní.</p>
+      <h2 style="margin:0;font-weight:600;font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.02em;line-height:1.1">Povedzte nám,<br /><span class="dline" style={`color:var(--green-t)`}>čo prerábate.</span></h2>
+      <p style="margin:16px 0 0;font-size:15px;line-height:1.7;color:var(--ink-soft);max-width:480px">Prvá odpoveď do 4 hodín v pracovnom čase, cenová ponuka podľa rozsahu do 1–10 pracovných dní.</p>
     </div>
     <a href="/kontakt" class="btn" style={`min-height:54px;padding:0 30px;background:${BRAND};color:#0D1215;font-weight:700;font-size:14px;letter-spacing:0.06em`}>Nezáväzný dopyt <Fragment set:html={arrow} /></a>
   </div>
@@ -149,11 +149,11 @@ const extra = ['Materiál a obklady', 'Sanita, batérie, svietidlá', 'Spotrebi�
 </SubLayout>
 
 <style is:global>
-  .job-item { display: flex; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid rgba(238,240,243,0.08); font-size: 15px; line-height: 1.5; }
-  .kv-l { display: block; font-size: 11px; letter-spacing: 0.2em; color: rgba(238,240,243,0.5); }
+  .job-item { display: flex; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+  .kv-l { display: block; font-size: 11px; letter-spacing: 0.2em; color: var(--ink-muted); }
   .kv-v { display: block; font-size: 18px; font-weight: 600; margin-top: 6px; }
   .plain-list { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.5; }
-  .plain-list li { padding: 9px 0; border-bottom: 1px solid rgba(238,240,243,0.08); }
+  .plain-list li { padding: 9px 0; border-bottom: 1px solid var(--line); }
   .plain-list li:last-child { border-bottom: 0; }
 </style>
 

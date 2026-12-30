@@ -16,13 +16,13 @@ export interface Project {
 }
 
 const f = (slug: string, n: number) => `/foto/${slug}/${String(n).padStart(2, '0')}.jpg`;
-const VOD = '#8FA6E6';
-const ELE = '#FF6B70';
-const STO = '#E9E3D8';
+const VOD = 'var(--vod)';
+const ELE = 'var(--elek)';
+const STO = 'var(--sto)';
 
 export const PROJECTS: Project[] = [
   {
-    slug: 'ruzinov-kuchyna-obyvacka', cat: 'byt', tag: 'BYT · KUCHYŇA A OBÝVAČKA', ink: BRAND,
+    slug: 'ruzinov-kuchyna-obyvacka', cat: 'byt', tag: 'BYT · KUCHYŇA A OBÝVAČKA', ink: 'var(--green-t)',
     title: 'Z tmavého bytu moderný domov',
     text: 'Búranie, nové rozvody vody a elektriny, povrchy a kuchyňa na mieru. Všetky štyri remeslá z jedného tímu.',
     crew: ['pre', 'ele', 'vod', 'sto'], place: 'Ružinov', before: f('ruzinov-kuchyna-obyvacka', 2), after: f('ruzinov-kuchyna-obyvacka', 1),
@@ -34,7 +34,7 @@ export const PROJECTS: Project[] = [
     crew: ['pre', 'ele', 'vod', 'sto'], place: 'Palisády', before: f('palisady-kuchyna', 2), after: f('palisady-kuchyna', 1),
   },
   {
-    slug: 'palisady-obyvacka', cat: 'byt', tag: 'BYT · OBÝVAČKA', ink: BRAND,
+    slug: 'palisady-obyvacka', cat: 'byt', tag: 'BYT · OBÝVAČKA', ink: 'var(--green-t)',
     title: 'Obývačka s drevenými obkladmi',
     text: 'Nové povrchy, podlaha, drevené obklady stien a skryté osvetlenie.',
     crew: ['pre'], place: 'Palisády', before: f('palisady-obyvacka', 2), after: f('palisady-obyvacka', 1),
@@ -76,7 +76,7 @@ export const PROJECTS: Project[] = [
     crew: ['pre'], place: 'Nové Mesto', before: f('skrina-na-mieru', 2), after: f('skrina-na-mieru', 1),
   },
   {
-    slug: 'sdk-skrina', cat: 'nabytok', tag: 'SADROKARTÓN', ink: BRAND,
+    slug: 'sdk-skrina', cat: 'nabytok', tag: 'SADROKARTÓN', ink: 'var(--green-t)',
     title: 'Dizajnová sadrokartónová knižnica',
     text: 'Police zo sadrokartónu s integrovaným LED osvetlením.',
     crew: ['pre'], place: 'Slnečnice', before: f('sdk-skrina', 2), after: f('sdk-skrina', 1),

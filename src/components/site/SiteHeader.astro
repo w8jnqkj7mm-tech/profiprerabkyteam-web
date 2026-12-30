@@ -10,10 +10,41 @@ const links = [
   { href: '/kontakt', label: 'Kontakt' },
 ];
 ---
-<header class="sub-header">
-  <a href="/" aria-label="Profi Prerábky team – domov" style="display:flex;align-items:center"><img src="/logos/profi-prerabky-team-negativ.svg" alt="Profi Prerábky team" style="height:44px;width:auto" /></a>
-  <nav class="sub-nav" aria-label="Hlavná navigácia">
-    {links.map((l) => <a href={l.href} aria-current={l.href === current ? 'page' : undefined}>{l.label}</a>)}
-  </nav>
-  <a href="tel:+421948536398" class="btn" style="min-height:44px;padding:0 18px;border:1px solid rgba(238,240,243,0.3);font-size:13px;font-weight:600">+421 948 536 398</a>
+<header class="site-header" id="site-header">
+  <div class="wrap">
+    <a href="/" class="logo" aria-label="Profi Prerábky team – domov"><img src="/logos/profi-prerabky-team-pozitiv.svg" alt="Profi Prerábky team" /></a>
+    <button type="button" class="burger btn btn--sec" id="burger" aria-expanded="false" aria-controls="navlinks" style="min-height:44px;padding:0 16px;font-size:12px;letter-spacing:0.1em">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      MENU
+    </button>
+    <nav class="navlinks" id="navlinks" aria-label="Hlavná navigácia">
+      {links.map((l) => <a href={l.href} aria-current={l.href === current ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <a href="tel:+421948536398" class="btn btn--sec head-tel">+421 948 536 398</a>
+  </div>
 </header>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const onScroll = () => header.classList.toggle('small', window.scrollY > 400);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const burger = document.getElementById('burger')!;
+  burger.addEventListener('click', () => {
+    const open = document.getElementById('navlinks')!.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+
+  // Príchod do záberu: posun 20 px nahor, 520 ms, raz. Obsah je viditeľný aj bez JavaScriptu.
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.rv').forEach((el) => {
+      if (el.getBoundingClientRect().top > window.innerHeight) io.observe(el);
+    });
+  }
+</script>

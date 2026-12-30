@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuál webového dizajnu</title>
+<meta name="claude:search" content="Manuál webového dizajnu pre Profi Prerábky Team — pravidlá rozloženia, typografie, farieb, modulov, pohybu a scrollovania pre web profiprerabkyteam.sk. Štruktúra je prevzatá z troch stavbárskych webov (weitz.com, clunegc.com, carboncustombuilders.com) a preložená do značkových farieb a písiem Profi Prerábky. Obsahuje živé ukážky každého modulu, ukážku animácie príchodu, kontrastné hodnoty a kontrolný zoznam pre build. Niekedy nazývaný dizajn manuál, web style guide alebo brand guidelines pre web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* Svetlá stránka, tmavé kotvy, hranaté hrany, fotky nesú stránku. */
+:root{
+  --paper:#ffffff; --paper-alt:#eef2f4; --deep:#0f1920; --deep-2:#1c2c36;
+  --ink:#15202a; --ink-muted:#5b6b76; --line:#d4dde2; --line-deep:#2a3b46;
+  --green:#51ae4b; --green-text:#2f7a2b; --ink-on-deep:#eef0f3;
+  --red:#e51e25; --blue:#4562ad; --slate:#2f4858;
+  --sans:Montserrat,system-ui,sans-serif; --serif:Spectral,Georgia,serif;
+  --gutter:clamp(20px,5vw,64px); --rhythm:clamp(72px,9vw,136px); --max:1320px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-0.022em;text-wrap:balance;line-height:1.08}
+p{margin:0}
+a{color:var(--green-text)}
+:focus-visible{outline:2px solid var(--green-text);outline-offset:3px}
+img{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--green-text);margin:0 0 18px}
+.eyebrow::before{content:"// ";color:var(--green)}
+.on-deep .eyebrow{color:var(--green)}
+.statement{font-size:clamp(28px,4.4vw,54px);line-height:1.05}
+.sub{font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:-0.005em;color:var(--green-text)}
+.on-deep .sub{color:var(--green)}
+.lede{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--ink-muted);max-width:62ch}
+.sec{padding:var(--rhythm) 0;border-top:1px solid var(--line)}
+.sec--deep{background:var(--deep);color:var(--ink-on-deep);border-top:0}
+.sec--alt{background:var(--paper-alt);border-top:0}
+.on-deep{color:var(--ink-on-deep)}
+.num{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--ink-muted);margin-bottom:10px}
+.on-deep .num{color:#8aa0ad}
+.body-col{max-width:66ch}
+.body-col p+p{margin-top:14px}
+hr.rule{border:0;border-top:1px solid var(--line);margin:0}
+</style>
+
+<header style="border-bottom:1px solid var(--line)">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px">
+    <span style="font-weight:700;letter-spacing:-0.02em;font-size:17px">Profi&nbsp;Prerábky <span style="color:var(--green-text)">team</span></span>
+    <span style="font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)">Manuál webového dizajnu · v1 · 30. 12. 2026</span>
+  </div>
+</header>
+
+<style>
+.hero{padding:clamp(56px,8vw,112px) 0 clamp(40px,5vw,72px)}
+.hero h1{font-size:clamp(36px,6.4vw,82px);line-height:1.02;letter-spacing:-0.03em}
+.meta{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);margin-top:clamp(32px,4vw,56px)}
+.meta div{flex:1 1 200px;padding:20px 24px 20px 0;border-right:1px solid var(--line)}
+.meta div:last-child{border-right:0}
+.meta dt{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:6px}
+.meta dd{margin:0;font-size:15px;line-height:1.5}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Manuál</p>
+    <h1>Manuál webového dizajnu<br><span class="sub">Štruktúra zo stavbárskeho webu, farby a písma naše.</span></h1>
+    <p class="lede" style="margin-top:28px">Tento dokument hovorí, ako má vyzerať, hýbať sa a fungovať profiprerabkyteam.sk a stránky značiek. Štruktúra je prevzatá z troch amerických stavbárskych webov — <a href="https://www.weitz.com">weitz.com</a>, <a href="https://www.clunegc.com">clunegc.com</a> a <a href="https://www.carboncustombuilders.com">carboncustombuilders.com</a>. Farby, písma a tón sú naše. Každé pravidlo je tu ukázané naživo: stránka je postavená v systéme, ktorý popisuje.</p>
+    <dl class="meta">
+      <div><dt>Platí pre</dt><dd>profiprerabkyteam.sk a stránky značiek (/elektrikar, /vodar, /prerabky, /stolarstvo)</dd></div>
+      <div><dt>Nadradené</dt><dd>Dizajn systém Profi Prerábky — tokeny sú záväzné, tento manuál ich len skladá</dd></div>
+      <div><dt>Čitateľ</dt><dd>Claude Code pri builde, grafik pri novom podklade, Števo pri schvaľovaní</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border-top:1px solid var(--line-deep)}
+.take article{padding:28px 28px 32px 0;border-right:1px solid var(--line-deep);border-bottom:1px solid var(--line-deep)}
+.take article:last-child{border-right:0}
+.take h3{font-size:19px;margin-bottom:10px}
+.take p{font-size:14.5px;line-height:1.6;color:#9fb3bf}
+.take .tag{font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--green);display:block;margin-bottom:12px}
+@media(max-width:700px){.take article{border-right:0;padding-right:0}}
+</style>
+<section class="sec sec--deep on-deep">
+  <div class="wrap">
+    <p class="num">01</p>
+    <p class="eyebrow">Odkiaľ to je</p>
+    <h2 class="statement">Sedem vecí, ktoré si berieme.<br><span class="sub">Zvyšok nie.</span></h2>
+    <p class="lede" style="color:#9fb3bf;margin-top:24px">Všetky tri sú stavbárske firmy, nie dizajnérske štúdiá. Ich weby fungujú preto, že sú nudné tým správnym spôsobom: opakujú jeden modul, fotky sú zo stavby a nie z fotobanky, a každá sekcia tvrdí jednu vetu. Čo sa nedá preniesť, je ich obsah — 170 rokov histórie a 2 000 ľudí nemáme a nebudeme predstierať.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line-deep)">
+      <p style="font-size:14.5px;line-height:1.6;color:#9fb3bf;margin:0"><strong style="color:var(--ink-on-deep)">Weitz</strong> dal kostru: popisok s <span style="color:var(--green)">//</span>, číselný dôkaz, štvorku kariet, striedmu farbu.</p>
+      <p style="font-size:14.5px;line-height:1.6;color:#9fb3bf;margin:0"><strong style="color:var(--ink-on-deep)">Clune</strong> dal dve veci: hero nie je veta, ale <strong style="color:var(--ink-on-deep)">mriežka fotiek z projektov</strong>, a pás tvrdých čísel — u nich bezpečnostné metriky, u nás ceny a záruka.</p>
+      <p style="font-size:14.5px;line-height:1.6;color:#9fb3bf;margin:0"><strong style="color:var(--ink-on-deep)">Carbon</strong> dal hero s <strong style="color:var(--ink-on-deep)">videom a poster obrázkom</strong>, video referencie od klientov a systémové názvy projektov („Carbon Home Nº“).</p>
+    </div>
+    <p style="margin-top:24px;font-size:14px;line-height:1.6;color:#7f95a3;max-width:72ch">Spoločné všetkým trom: otvárajú sa obrazom, nie sloganom. Nadpisy sú vety s bodkou. Dôkaz je číselný a stojí v samostatnom páse. A žiadny z nich nepoužíva pohyb ako obsah.</p>
+    <div class="take" style="margin-top:clamp(36px,4vw,56px)">
+      <article><span class="tag">01</span><h3>Dvojitá lomka</h3><p>Každá sekcia začína malým popiskom verzálkami s predponou <strong style="color:#cfe0e8">//</strong>. Je to jeden znak, a pritom to drží celý web pokope. Nič iné sa ním neoznačuje.</p></article>
+      <article><span class="tag">02</span><h3>Nadpis je veta</h3><p>Po popisku ide veľký nadpis, ktorý niečo tvrdí — nie pomenovanie typu „Naše služby“. Veta s bodkou. Tvrdenie sa dá overiť, nálepka nie.</p></article>
+      <article><span class="tag">03</span><h3>Číselný dôkaz</h3><p>Obrovská číslica, pod ňou jedna veta a odkaz. Opakuje sa po stránke ako refrén. Čísla musia byť pravdivé a overiteľné.</p></article>
+      <article><span class="tag">04</span><h3>Fotky nesú stránku</h3><p>Nie ikonky, nie ilustrácie, nie gradienty. Skutočné zábery zo stavby. Web bez fotiek sa nespúšťa.</p></article>
+      <article><span class="tag">05</span><h3>Jeden modul dokola</h3><p>Stránka je poskladaná z malého počtu modulov, ktoré sa opakujú. Žiadna sekcia nemá vlastné rozloženie „na mieru“.</p></article>
+      <article><span class="tag">06</span><h3>Štvorka kariet</h3><p>Čo robíme = štyri karty v rade, každá fotka v pomere 10:7, názov a jeden riadok. U nás sú to štyri remeslá. Sadne to presne.</p></article>
+      <article><span class="tag">07</span><h3>Striedma farba</h3><p>Takmer čiernobiely web, farba len tam, kde má niečo znamenať. Zhoda: ich systémová čierna je <strong style="color:#cfe0e8">#231F20</strong> — presne naša <em>stolarstvo-ink</em>.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.gridfig{border:1px solid var(--line);background:var(--paper);padding:0;overflow:hidden}
+.gridfig .bar{display:flex;gap:8px;padding:16px}
+.gridfig .bar i{flex:1;height:120px;background:rgba(81,174,75,.14);border-top:2px solid var(--green)}
+.gridfig figcaption{border-top:1px solid var(--line);padding:12px 16px;font-size:13px;color:var(--ink-muted)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.specs{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}
+.specs th,.specs td{text-align:left;padding:13px 16px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.specs th{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);border-bottom:1px solid var(--ink)}
+.specs td:first-child{font-weight:600;white-space:nowrap;padding-right:28px}
+.specs code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;background:var(--paper-alt);padding:2px 6px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,3.5vw,56px);align-items:start}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <p class="num">02</p>
+    <p class="eyebrow">Základ</p>
+    <h2 class="statement">Svetlá stránka, tmavé kotvy,<br><span class="sub">hranaté hrany.</span></h2>
+    <div class="cols2" style="margin-top:clamp(32px,4vw,52px)">
+      <div class="body-col">
+        <p>Stránka je biela. Tmavé sekcie sú kotvy — prerušia bielu tam, kde treba ubrať tempo alebo niečo zdôrazniť. Na jednej stránke sú najviac tri a nikdy nie dve za sebou.</p>
+        <p>Rohy sú ostré. Panely majú hranatú hranu a vlasovú linku, nie zaoblenie a tieň. Tým sa web konečne zhoduje s tlačeným manuálom, kde logá sedia na pravouhlých paneloch.</p>
+        <p>Oddeľuje sa linkou, nie medzerou navyše. Jedna vlasová linka <code>#D4DDE2</code> medzi sekciami robí rytmus čitateľným aj pri rýchlom rolovaní.</p>
+      </div>
+      <figure class="gridfig" style="margin:0">
+        <div class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <figcaption>12 stĺpcov · max. šírka 1320 px · bočný okraj 64 px (na mobile 20 px) · medzera medzi stĺpcami 24 px</figcaption>
+      </figure>
+    </div>
+    <div class="tablewrap" style="margin-top:clamp(36px,4vw,56px)">
+    <table class="specs">
+      <tr><th>Hodnota</th><th>Desktop</th><th>Mobil (390 px)</th><th>Kde</th></tr>
+      <tr><td>Max. šírka</td><td>1320 px</td><td>—</td><td>Obsah stránky; text v odseku navyše do 66 znakov</td></tr>
+      <tr><td>Bočný okraj</td><td>64 px</td><td>20 px</td><td><code>clamp(20px, 5vw, 64px)</code></td></tr>
+      <tr><td>Odstup sekcií</td><td>136 px</td><td>72 px</td><td><code>clamp(72px, 9vw, 136px)</code></td></tr>
+      <tr><td>Vnútro panela</td><td>40 px</td><td>24 px</td><td><code>clamp(24px, 3vw, 40px)</code></td></tr>
+      <tr><td>Zaoblenie</td><td>0 px</td><td>0 px</td><td>Všade. Výnimka: tlačidlo a štítok ostávajú polkruhové</td></tr>
+      <tr><td>Linka</td><td>1 px</td><td>1 px</td><td><code>#D4DDE2</code> na bielej, <code>#2A3B46</code> na tmavej</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.spec-row{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.spec-row dt{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);line-height:1.5}
+.spec-row dd{margin:0;min-width:0}
+.spec-row .note{display:block;font-family:var(--sans);font-style:normal;font-weight:400;font-size:13px;letter-spacing:0;color:var(--ink-muted);margin-top:10px;text-transform:none}
+@media(max-width:620px){.spec-row{grid-template-columns:1fr;gap:10px}}
+</style>
+<section class="sec sec--alt">
+  <div class="wrap">
+    <p class="num">03</p>
+    <p class="eyebrow">Typografia</p>
+    <h2 class="statement">Dve písma, päť veľkostí,<br><span class="sub">žiadna výnimka.</span></h2>
+    <p class="lede" style="margin-top:24px">Montserrat nesie všetko. Spectral v kurzíve nesie druhý riadok nadpisu a nič iné. Playfair Display je zakázaný — vysokokontrastná pätková kurzíva je poznávacie znamenie stránok generovaných AI.</p>
+    <dl style="margin:clamp(32px,4vw,52px) 0 0;border-top:1px solid var(--ink)">
+      <div class="spec-row">
+        <dt>Popisok sekcie<span class="note">Montserrat 600 · 12 px · 0,28 em · verzálky · zelená #2F7A2B · vždy s //</span></dt>
+        <dd><span class="eyebrow" style="margin:0;display:block">Prečo jeden tím</span></dd>
+      </div>
+      <div class="spec-row">
+        <dt>Nadpis sekcie<span class="note">Montserrat 600 · clamp 28–54 px · −0,022 em · riadkovanie 1,05</span></dt>
+        <dd><span class="statement" style="display:block;font-weight:600">Štyri remeslá. Jeden tím.</span></dd>
+      </div>
+      <div class="spec-row">
+        <dt>Druhý riadok<span class="note">Spectral 300 kurzíva · rovnaká veľkosť ako riadok nad ním · −0,005 em</span></dt>
+        <dd><span class="statement sub" style="display:block">Od búrania po nábytok na mieru.</span></dd>
+      </div>
+      <div class="spec-row">
+        <dt>Nadpis karty<span class="note">Montserrat 600 · 20 px / 26 px</span></dt>
+        <dd><h3 style="font-size:20px;line-height:1.3">Jeden zodpovedný majster</h3></dd>
+      </div>
+      <div class="spec-row">
+        <dt>Text<span class="note">Montserrat 400 · 16 px / 26 px · max. 66 znakov v riadku</span></dt>
+        <dd><p class="body-col">Výjazd v Bratislave stojí 50 € bez DPH. Zahŕňa konzultáciu a zistenie príčiny, nie samotnú opravu — tá sa účtuje od ďalšej hodiny.</p></dd>
+      </div>
+      <div class="spec-row">
+        <dt>Poznámka<span class="note">Montserrat 400 · 14 px / 22 px · #5B6B76</span></dt>
+        <dd><p style="font-size:14px;line-height:1.57;color:var(--ink-muted)">Ceny platia pre Bratislavu. Mimo Bratislavy je základ od 80 € podľa vzdialenosti.</p></dd>
+      </div>
+      <div class="spec-row">
+        <dt>Číslica<span class="note">Montserrat 600 · clamp 56–104 px · −0,04 em · tabular-nums</span></dt>
+        <dd><span style="font-size:clamp(56px,8vw,104px);font-weight:600;letter-spacing:-0.04em;line-height:.92;font-variant-numeric:tabular-nums;display:block">2&nbsp;roky</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.sw{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sw .chip{height:92px;display:flex;align-items:flex-end;padding:10px 12px;font-size:12px;font-weight:600;letter-spacing:.1em}
+.sw .meta2{padding:14px 16px 18px}
+.sw b{display:block;font-size:14px;letter-spacing:-0.01em}
+.sw code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink-muted);display:block;margin-top:3px}
+.sw span.use{display:block;font-size:12.5px;line-height:1.5;color:var(--ink-muted);margin-top:9px}
+.flag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;padding:3px 7px;margin-top:9px}
+.flag--ok{background:#e4f1e3;color:#245e21}
+.flag--no{background:#fbe4e5;color:#9b1419}
+.flag--big{background:#fdf0dc;color:#7a5410}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <p class="num">04</p>
+    <p class="eyebrow">Farby</p>
+    <h2 class="statement">Zelená je akcent,<br><span class="sub">nie farba textu.</span></h2>
+    <p class="lede" style="margin-top:24px">Na bielej stránke má značková zelená #51AE4B kontrast 2,8:1 — nečitateľná. Preto má web dve zelené: plnú na plochy a tmavšiu na text. Je to jediná vec, ktorú tento manuál pridáva nad rámec dizajn systému, a bez nej by svetlý web nebol prístupný.</p>
+    <div class="swatches" style="margin-top:clamp(32px,4vw,52px)">
+      <div class="sw"><div class="chip" style="background:#51ae4b;color:#000">#51AE4B</div><div class="meta2"><b>web-green</b><code>#51AE4B</code><span class="use">Plochy, tlačidlá, aktívne stavy, // v popisku, text na tmavom podklade.</span><span class="flag flag--ok">6,4:1 na tmavej</span> <span class="flag flag--no">2,8:1 na bielej</span></div></div>
+      <div class="sw"><div class="chip" style="background:#2f7a2b;color:#fff">#2F7A2B</div><div class="meta2"><b>web-green-text</b><code>#2F7A2B</code><span class="use">Zelený text a odkazy na svetlom podklade. Nikdy ako výplň — na to je #51AE4B.</span><span class="flag flag--ok">5,3:1 na bielej</span></div></div>
+      <div class="sw"><div class="chip" style="background:#15202a;color:#fff">#15202A</div><div class="meta2"><b>ink</b><code>#15202A</code><span class="use">Hlavný text na bielej. Nie čistá čierna — má modrosivý nádych, aby ladil so slate.</span><span class="flag flag--ok">16,5:1</span></div></div>
+      <div class="sw"><div class="chip" style="background:#5b6b76;color:#fff">#5B6B76</div><div class="meta2"><b>ink-muted</b><code>#5B6B76</code><span class="use">Popisky, poznámky, meta riadky. Pre bežný text je to príliš slabé.</span><span class="flag flag--ok">5,5:1</span></div></div>
+      <div class="sw"><div class="chip" style="background:#0f1920;color:#eef0f3">#0F1920</div><div class="meta2"><b>deep</b><code>#0F1920</code><span class="use">Tmavá kotvová sekcia a pätička. Ploché, bez gradientu.</span><span class="flag flag--ok">web-ink 15,6:1</span></div></div>
+      <div class="sw"><div class="chip" style="background:#eef2f4;color:#15202a">#EEF2F4</div><div class="meta2"><b>paper-alt</b><code>#EEF2F4</code><span class="use">Striedaná svetlá sekcia. Jemný odtieň, nie šedá — drží rodinu so slate.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#e51e25;color:#fff">#E51E25</div><div class="meta2"><b>elektrikar-red</b><code>#E51E25</code><span class="use">Len na stránke Pána Elektrikára a v jeho karte. Inde nie.</span><span class="flag flag--ok">4,6:1 na bielej</span></div></div>
+      <div class="sw"><div class="chip" style="background:#4562ad;color:#fff">#4562AD</div><div class="meta2"><b>vodar-blue</b><code>#4562AD</code><span class="use">Len na stránke Pána Vodára a v jeho karte.</span><span class="flag flag--ok">5,8:1 na bielej</span></div></div>
+      <div class="sw"><div class="chip" style="background:#231f20;color:#fff">#231F20</div><div class="meta2"><b>stolarstvo-ink</b><code>#231F20</code><span class="use">Len na stránke Stolárstva. Zhodou okolností systémová čierna weitz.com.</span><span class="flag flag--ok">16,1:1</span></div></div>
+    </div>
+    <p style="margin-top:26px;font-size:14px;color:var(--ink-muted);max-width:66ch">Pravidlo pre farby značiek: na spoločnom webe sa červená, modrá a čierna objavujú len ako identifikácia remesla — v karte, v štítku, v hlavičke stránky značky. Nikdy ako dekorácia a nikdy dve naraz vedľa seba.</p>
+  </div>
+</section>
+
+<style>
+.mod{border-top:1px solid var(--line);padding-top:30px;margin-top:clamp(44px,5vw,72px)}
+.mod:first-of-type{margin-top:clamp(32px,4vw,52px)}
+.mod-head{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.mod-head h3{font-size:clamp(20px,2.2vw,26px)}
+.mod-head .when{font-size:13px;color:var(--ink-muted);max-width:46ch}
+.demo{border:1px solid var(--line);margin-top:22px;background:var(--paper)}
+.demo-label{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-muted);padding:10px 16px;border-bottom:1px solid var(--line);background:var(--paper-alt)}
+.demo-in{padding:clamp(24px,3vw,44px)}
+.rules{margin:18px 0 0;padding:0;list-style:none}
+.rules li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.6;margin-top:7px;color:var(--ink-muted)}
+.rules li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:1px;background:var(--green)}
+.rules li b{color:var(--ink);font-weight:600}
+/* fotorámik */
+.ph{aspect-ratio:10/7;background:repeating-linear-gradient(135deg,#dbe3e7 0 2px,#eef2f4 2px 12px);display:flex;align-items:flex-end;padding:12px}
+.ph span{font-size:11px;font-weight:600;letter-spacing:.14em;background:rgba(21,32,42,.82);color:#fff;padding:5px 9px}
+/* stat */
+.stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.stat .fig{font-size:clamp(52px,7.4vw,96px);font-weight:600;letter-spacing:-0.04em;line-height:.94;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.stat{grid-template-columns:1fr}}
+/* 4-up */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:24px}
+.card h4{font-size:19px;margin:14px 0 7px}
+.card p{font-size:14px;line-height:1.55;color:var(--ink-muted)}
+.card .trade{display:inline-block;width:100%;height:3px;margin-bottom:0}
+.more{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--green-text);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+/* alt photo module */
+.altmod{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,56px);align-items:center}
+/* cta */
+.cta{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:600 14px/1 var(--sans);letter-spacing:.06em;text-decoration:none;border:1px solid transparent}
+.btn--pri{background:var(--green);color:#0d1215}
+.btn--sec{border-color:var(--line);color:var(--ink)}
+.on-deep .btn--sec{border-color:var(--line-deep);color:var(--ink-on-deep)}
+/* nav panel */
+.navp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
+.navp .lrn{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:18px 28px}
+.navp .lrn a{font-size:14px;color:var(--ink)}
+</style>
+<section class="sec sec--alt">
+  <div class="wrap">
+    <p class="num">05</p>
+    <p class="eyebrow">Moduly</p>
+    <h2 class="statement">Šesť modulov.<br><span class="sub">Z nich sa poskladá každá stránka.</span></h2>
+    <p class="lede" style="margin-top:24px">Žiadna sekcia nemá vlastné rozloženie. Keď sa niečo nedá postaviť z týchto šiestich, buď to na web nepatrí, alebo tu chýba siedmy modul — a ten sa doplní sem, nie do jednej stránky.</p>
+
+    <div class="mod">
+      <div class="mod-head"><h3>A · Sekcia s tvrdením</h3><p class="when">Otvára každú sekciu. Nikdy nestojí sama — vždy po nej nasleduje obsah.</p></div>
+      <div class="demo"><div class="demo-label">Ukážka</div><div class="demo-in">
+        <p class="eyebrow">Ako to robíme</p>
+        <h3 class="statement" style="font-weight:600">Jeden majster vedie celú zákazku.<br><span class="sub">Nehľadáte, kto za čo môže.</span></h3>
+      </div></div>
+      <ul class="rules">
+        <li><b>Popisok</b> je 1–3 slová, verzálky, s <code style="font-family:ui-monospace,Menlo,monospace">//</code>. Pomenúva tému, nie akciu.</li>
+        <li><b>Nadpis je veta s bodkou</b>, nie nálepka. „Štyri remeslá. Jeden tím.“ áno. „Naše služby“ nie.</li>
+        <li>Druhý riadok v Spectral kurzíve je <b>voliteľný</b>. Použi ho, keď prvý riadok tvrdí a druhý vysvetľuje. Nie na každej sekcii.</li>
+        <li>Maximálne <b>dva riadky</b>. Trojriadkový nadpis znamená, že veta je príliš dlhá.</li>
+      </ul>
+    </div>
+
+    <div class="mod">
+      <div class="mod-head"><h3>B · Číselný dôkaz</h3><p class="when">Refrén stránky. Na úvodnej 3–4 kusy, na podstránke najviac 2.</p></div>
+      <div class="demo"><div class="demo-label">Ukážka</div><div class="demo-in">
+        <div class="stat">
+          <div>
+            <span class="fig">4&nbsp;remeslá</span>
+            <p style="margin-top:16px;font-size:clamp(17px,1.7vw,21px);line-height:1.4;font-weight:600;letter-spacing:-0.015em">Elektrikár, vodár, stolár a prerábky pod jednou faktúrou.</p>
+            <a class="more" href="#">Pozrieť remeslá</a>
+          </div>
+          <div class="ph"><span>FOTO 10:7 — TÍM NA STAVBE</span></div>
+        </div>
+      </div></div>
+      <ul class="rules">
+        <li><b>Číslo musí byť pravdivé a overiteľné.</b> „4 remeslá“, „2 roky záruka“, „do 4 hodín odpoveď“. Nie „stovky spokojných klientov“.</li>
+        <li>Pod číslom <b>jedna veta</b>, ktorá číslo vysvetľuje. Nie odsek.</li>
+        <li>Vždy <b>odkaz</b> na miesto, kde sa to dá overiť. Číslo bez odkazu je reklama.</li>
+        <li>Fotka sa strieda <b>vľavo a vpravo</b> po stránke.</li>
+      </ul>
+    </div>
+
+    <div class="mod">
+      <div class="mod-head"><h3>C · Štvorka remesiel</h3><p class="when">Raz na úvodnej stránke. Je to hlavné rozcestie webu.</p></div>
+      <div class="demo"><div class="demo-label">Ukážka</div><div class="demo-in">
+        <div class="cards">
+          <article class="card"><div class="ph"><span>FOTO 10:7</span></div><span class="trade" style="background:#51ae4b"></span><h4>Prerábky na kľúč</h4><p>Byt, dom alebo kancelária od búrania po odovzdanie.</p><a class="more" href="#">Viac</a></article>
+          <article class="card"><div class="ph"><span>FOTO 10:7</span></div><span class="trade" style="background:#e51e25"></span><h4>Pán Elektrikár</h4><p>Rozvody, ističe, svetlá, revízie a klimatizácie.</p><a class="more" href="#">Viac</a></article>
+          <article class="card"><div class="ph"><span>FOTO 10:7</span></div><span class="trade" style="background:#4562ad"></span><h4>Pán Vodár</h4><p>Rozvody, batérie, stúpačky, zatekajúce spoje.</p><a class="more" href="#">Viac</a></article>
+          <article class="card"><div class="ph"><span>FOTO 10:7</span></div><span class="trade" style="background:#231f20"></span><h4>Stolárstvo Pressburg</h4><p>Kuchyne a nábytok na mieru hotovej stavby.</p><a class="more" href="#">Viac</a></article>
+        </div>
+      </div></div>
+      <ul class="rules">
+        <li>Vždy <b>štyri</b>, v tomto poradí. Pod 900 px sa zlomia na dva stĺpce, pod 560 px na jeden.</li>
+        <li>Farebný prúžok pod fotkou je <b>jediné miesto</b>, kde sa farba značky objaví na spoločnom webe.</li>
+        <li>Popis je <b>jeden riadok</b>. Keď sa nezmestí, je príliš opisný.</li>
+        <li>Karta nie je jeden veľký odkaz — <b>odkaz je samostatný riadok</b>, aby sa dalo kliknúť aj na fotku zvlášť.</li>
+      </ul>
+    </div>
+
+    <div class="mod">
+      <div class="mod-head"><h3>D · Striedavý fotomodul</h3><p class="when">Pracovný kôň stránky. Vysvetlí jednu vec a ukáže ju.</p></div>
+      <div class="demo"><div class="demo-label">Ukážka</div><div class="demo-in">
+        <div class="altmod">
+          <div class="ph"><span>FOTO 10:7 — PRED / PO</span></div>
+          <div>
+            <p class="eyebrow">Malé práce</p>
+            <h3 style="font-size:clamp(22px,2.6vw,32px)">Bez čakania na celú rekonštrukciu.</h3>
+            <p style="margin-top:14px;color:var(--ink-muted);font-size:15.5px;line-height:1.62">Výmena zásuvky, zatekajúca batéria, pár kusov dlažby. Ak to nie je na celý deň, je to práca pre hodinového majstra — a ten má v tíme aj elektrikára a vodára za chrbtom.</p>
+            <a class="more" href="#">Cenník malých prác</a>
+          </div>
+        </div>
+      </div></div>
+      <ul class="rules">
+        <li>Strany sa <b>striedajú</b>: fotka vľavo, ďalší modul fotka vpravo.</li>
+        <li>Text je <b>najviac 4 riadky</b>. Dlhší patrí na podstránku, nie sem.</li>
+        <li>Na mobile ide <b>fotka vždy hore</b>, bez ohľadu na poradie na desktope.</li>
+      </ul>
+    </div>
+
+    <div class="mod">
+      <div class="mod-head"><h3>E · Tmavý pás s výzvou</h3><p class="when">Na konci stránky, raz. Prípadne v polovici veľmi dlhej stránky.</p></div>
+      <div class="demo" style="border-color:var(--line-deep)"><div class="demo-label">Ukážka</div><div class="demo-in on-deep" style="background:var(--deep)">
+        <div class="cta">
+          <div>
+            <p class="eyebrow">Povedzte nám, o čo ide</p>
+            <h3 style="font-size:clamp(22px,2.8vw,34px);color:var(--ink-on-deep)">Cenu často vieme povedať ešte pred výjazdom.</h3>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a class="btn btn--pri" href="#">Napísať dopyt</a>
+            <a class="btn btn--sec" href="#">+421 948 536 398</a>
+          </div>
+        </div>
+      </div></div>
+      <ul class="rules">
+        <li><b>Jedna hlavná akcia</b> (zelené tlačidlo) a telefón vedľa nej. Nikdy tri tlačidlá.</li>
+        <li>Nadpis hovorí, <b>čo z toho má zákazník</b>, nie čo má urobiť.</li>
+        <li>Tlačidlá sú jediná vec na webe, ktorá zostáva <b>polkruhová</b>.</li>
+      </ul>
+    </div>
+
+    <div class="mod">
+      <div class="mod-head"><h3>F · Navigačný panel</h3><p class="when">Rozbalí sa pod položkou v hlavičke. Nie je to zoznam odkazov.</p></div>
+      <div class="demo"><div class="demo-label">Ukážka</div><div class="demo-in">
+        <div class="navp">
+          <article class="card"><div class="ph"><span>FOTO</span></div><h4 style="font-size:16px;margin:12px 0 5px">Kúpeľne</h4><p style="font-size:13.5px">Jadro, rozvody, obklad, sprchový kút.</p></article>
+          <article class="card"><div class="ph"><span>FOTO</span></div><h4 style="font-size:16px;margin:12px 0 5px">Byty na kľúč</h4><p style="font-size:13.5px">Od pôvodného stavu po odovzdanie.</p></article>
+          <article class="card"><div class="ph"><span>FOTO</span></div><h4 style="font-size:16px;margin:12px 0 5px">Kancelárie</h4><p style="font-size:13.5px">Prerábka počas prevádzky klienta.</p></article>
+        </div>
+        <div class="lrn" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:18px 28px">
+          <a href="#">Cenník</a><a href="#">Realizácie</a><a href="#">Ako prebieha obhliadka</a><a href="#">Záruka</a>
+        </div>
+      </div></div>
+      <ul class="rules">
+        <li>Hore <b>karty s fotkou</b> (2–4), dole <b>obyčajné textové odkazy</b>. Dve úrovne, jasne oddelené linkou.</li>
+        <li>Na mobile sa panel mení na <b>jednoduchý zoznam</b> bez fotiek.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.mtable{width:100%;min-width:600px;border-collapse:collapse;font-size:15px}
+.mtable th,.mtable td{text-align:left;padding:14px 18px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.mtable th{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);border-bottom:1px solid var(--ink)}
+.mtable td:first-child{font-weight:600;white-space:nowrap;padding-right:26px}
+.mtable code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--paper-alt);padding:2px 6px}
+.never{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:clamp(28px,3.5vw,44px)}
+.never div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px}
+.never b{display:block;font-size:15px;margin-bottom:7px}
+.never span{font-size:13.5px;line-height:1.55;color:var(--ink-muted)}
+.rv{opacity:1;transform:none}
+.playing .rv{animation:rvin 520ms cubic-bezier(.22,1,.36,1) both}
+.playing .rv:nth-child(2){animation-delay:60ms}
+.playing .rv:nth-child(3){animation-delay:120ms}
+@keyframes rvin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.playbtn{font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--ink);min-height:40px;padding:0 18px;border-radius:999px;cursor:pointer}
+.playbtn:hover{border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.playing .rv{animation:none}}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <p class="num">06</p>
+    <p class="eyebrow">Pohyb</p>
+    <h2 class="statement">Stránka sa nehýbe.<br><span class="sub">Hýbe sa obsah pod ňou, a len raz.</span></h2>
+    <p class="lede" style="margin-top:24px">Pohyb na stavbárskom webe má jednu úlohu: dať oku vedieť, že niečo nové prišlo do záberu. Nič viac. Keď si pohyb všimneš ako pohyb, je zle urobený. Toto je najčastejšie miesto, kde sa poctivý web zmení na prezentáciu.</p>
+
+    <div class="demo" style="margin-top:clamp(32px,4vw,48px)">
+      <div class="demo-label" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">Ukážka príchodu <button class="playbtn" id="play" type="button">Prehrať znova</button></div>
+      <div class="demo-in">
+        <div class="cards" id="demoCards">
+          <article class="card rv"><div class="ph"><span>FOTO 10:7</span></div><h4>Kúpeľne</h4><p>Jadro, rozvody, obklad.</p></article>
+          <article class="card rv"><div class="ph"><span>FOTO 10:7</span></div><h4>Byty na kľúč</h4><p>Od pôvodného stavu po odovzdanie.</p></article>
+          <article class="card rv"><div class="ph"><span>FOTO 10:7</span></div><h4>Kancelárie</h4><p>Prerábka počas prevádzky.</p></article>
+        </div>
+        <p style="margin-top:20px;font-size:13.5px;color:var(--ink-muted)">Posun 20 px nahor, 520 ms, oneskorenie 60 ms medzi kartami. Takto vyzerá všetko, čo na webe príde do záberu. Nič iné sa nepoužíva.</p>
+      </div>
+    </div>
+
+    <div class="tablewrap" style="margin-top:clamp(32px,4vw,52px)">
+    <table class="mtable">
+      <tr><th>Vlastnosť</th><th>Hodnota</th><th>Prečo</th></tr>
+      <tr><td>Pohyb</td><td>Posun 16–24 px nahor + priehľadnosť 0→1</td><td>Zľava, sprava, zväčšenie a otočenie sa nepoužívajú vôbec</td></tr>
+      <tr><td>Trvanie</td><td>400–600 ms (základ 520 ms)</td><td>Pod 300 ms to preblikne, nad 700 ms to zdržuje</td></tr>
+      <tr><td>Krivka</td><td><code>cubic-bezier(.22, 1, .36, 1)</code></td><td>Rýchly nábeh, mäkké dobrzdenie. Nikdy odraz ani pruženie</td></tr>
+      <tr><td>Oneskorenie v skupine</td><td>60 ms, najviac 3 prvky</td><td>Pri štvrtej karte už človek čaká, namiesto aby čítal</td></tr>
+      <tr><td>Spúšťač</td><td>Keď je prvok 15 % v zábere</td><td>Neskôr pôsobí web pokazene — vidíš prázdne miesto</td></tr>
+      <tr><td>Opakovanie</td><td>Raz. Pri scrollovaní späť sa nič neskrýva</td><td>Miznúci obsah pri scrollovaní hore je chyba, nie efekt</td></tr>
+      <tr><td>Hover na karte</td><td>Len farba linky, 200 ms. Žiadny posun</td><td>Na plochom hranatom webe nemá čo nadskakovať</td></tr>
+      <tr><td>Parallax</td><td>Len fotka v hero, posun do 8 % výšky</td><td>Inde rozbíja vzťah textu a obrázka</td></tr>
+      <tr><td>Sticky</td><td>Len hlavička, zmenší sa po 400 px</td><td>Telefón musí byť po ruke stále. Nič iné nelepí</td></tr>
+    </table>
+    </div>
+
+    <h3 style="font-size:clamp(20px,2.2vw,26px);margin-top:clamp(44px,5vw,68px)">Čo sa nerobí nikdy</h3>
+    <div class="never">
+      <div><b>Zmena rýchlosti scrollu</b><span>Žiadny Lenis, Locomotive ani „smooth scroll“. Na stavbe sa web otvára jednou rukou na telefóne — keď scroll nereaguje presne na prst, pôsobí to pokazene, nie draho.</span></div>
+      <div><b>Napočítavanie čísel</b><span>Číslo je dôkaz. Dôkaz nemá vystupovať. „2 roky záruka“ tam stojí rovno od prvej sekundy.</span></div>
+      <div><b>Text, ktorý sa píše sám</b><span>Hero nadpis musí byť celý čitateľný v prvom snímku. Je to prvá veta, ktorú človek uvidí, a zároveň to, čo sa objaví v náhľade zdieľaného odkazu.</span></div>
+      <div><b>Pripnuté sekcie s vodorovným posunom</b><span>Scroll, ktorý ide do strany, keď človek scrolluje dole. Vyzerá to efektne na prezentácii a ľudia z toho odchádzajú.</span></div>
+      <div><b>Objavovanie po kliknutí</b><span>Všetko, čo sa má prečítať, je na stránke hneď. Nič nečaká na rozkliknutie okrem FAQ a navigačného panela.</span></div>
+      <div><b>Prázdny prvý snímok</b><span>Žiadny prvok nezostáva v <code>opacity: 0</code> a nečaká na scroll. Východiskový stav je viditeľný — animácia sa naň len pridá.</span></div>
+    </div>
+
+    <h3 style="font-size:clamp(20px,2.2vw,26px);margin-top:clamp(44px,5vw,68px)">Video</h3>
+    <div class="cols2" style="margin-top:22px">
+      <div class="body-col">
+        <p>Hero video beží bez zvuku, dokola, s <code>playsinline</code> a vždy s poster obrázkom, ktorý je vidieť, kým sa video načíta. Poster musí vyzerať dobre aj sám osebe — pre časť ľudí bude jediné, čo uvidia.</p>
+        <p><strong>Na mobile sa hero video nespúšťa.</strong> Beží len poster. Dáta na stavbe sú drahšie než efekt.</p>
+        <p>Úvodné intro video sa prehrá raz, pri prvej návšteve, najviac 8 sekúnd, s viditeľným preskočením. Pri ďalšej návšteve už nie — to si stránka pamätá.</p>
+      </div>
+      <div>
+        <ul class="rules" style="margin-top:0">
+          <li><b>Žiadny zvuk</b> sa nespustí sám. Nikdy, za žiadnych okolností.</li>
+          <li><b>Zábery nech sú dlhé a pokojné.</b> Rýchle strihy pôsobia nervózne a nie je na nich čo vidieť.</li>
+          <li><b>Závoj</b> <code>grad-hero-veil</code> len pod textom, nie cez celé video.</li>
+          <li><b>Video referencia</b> klienta je silnejšia než citát v úvodzovkách — ale len keď hovorí sám, bez scenára.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:clamp(40px,4.5vw,64px);border-left:2px solid var(--green);padding:4px 0 4px 22px;max-width:70ch">
+      <p style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--green-text);margin-bottom:10px">Povinné</p>
+      <p style="font-size:15.5px;line-height:1.6">Celý pohyb sa vypína pri systémovom nastavení <code>prefers-reduced-motion</code>. Vypnúť znamená <strong>ukázať koncový stav</strong>, nie skryť obsah. Jeden riadok CSS na začiatku stránky, ktorý sa nesmie zabudnúť:</p>
+      <p style="margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.7;background:var(--paper-alt);padding:14px 16px;overflow-x:auto">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--alt">
+  <div class="wrap">
+    <p class="num">07</p>
+    <p class="eyebrow">Fotografia</p>
+    <h2 class="statement">Fotky sú polovica dizajnu.<br><span class="sub">Bez nich sa web nespúšťa.</span></h2>
+    <div class="cols2" style="margin-top:clamp(32px,4vw,52px)">
+      <div class="body-col">
+        <p>Tento systém stojí na fotkách. Keď nie sú, zostane z neho biela stránka s textom a vyzerá to lacnejšie než terajší web. To je najväčšie riziko celého prechodu a nedá sa obísť dizajnom.</p>
+        <p>Všetky fotky na webe majú pomer <strong>10:7</strong> (napríklad 1000 × 700 px). Jedna výnimka: hero na úvodnej stránke je na celú šírku.</p>
+        <p>Žiadna fotobanka. Zákazník v Petržalke pozná panelákovú kúpeľňu a hneď vidí, že fotka je z Kalifornie.</p>
+      </div>
+      <div>
+        <ul class="rules" style="margin-top:0">
+          <li><b>Minimum pred spustením:</b> 6 realizácií pred/po, 4 zábery do hero, po 3 fotky na každé remeslo.</li>
+          <li><b>Pred/po z rovnakého miesta</b>, rovnaká výška a uhol. Inak to nie je porovnanie, len dve fotky.</li>
+          <li><b>Ľudia pri práci</b> sú lepšie než prázdny priestor. Tvár netreba, ruky stačia.</li>
+          <li><b>Žiadne filtre</b>, žiadne stmavenie na efekt. Jediná povolená úprava je rovný horizont a orezanie.</li>
+          <li><b>Rozvody pred zakrytím</b> — to je fotka, ktorú konkurencia nemá a ktorá predáva poctivosť.</li>
+          <li><b>Na tmavom podklade</b> ide fotka na plnú farbu bez závoja. Závoj (<code>grad-hero-veil</code>) len pod textom v hero.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--deep on-deep">
+  <div class="wrap">
+    <p class="num">08</p>
+    <p class="eyebrow">Tón</p>
+    <h2 class="statement">Hovorte ako majster,<br><span class="sub">nie ako reklamná agentúra.</span></h2>
+    <div class="cols2" style="margin-top:clamp(32px,4vw,52px)">
+      <div>
+        <p style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:16px">Takto áno</p>
+        <div style="border-left:2px solid var(--green);padding-left:20px;display:flex;flex-direction:column;gap:14px">
+          <p style="font-size:17px;line-height:1.5">„Výjazd nezahŕňa samotnú opravu. Zahŕňa konzultáciu a zistenie príčiny. Ak treba len zdvihnúť vypadnutú poistku, nič navyše neúčtujeme.“</p>
+          <p style="font-size:17px;line-height:1.5">„Zameriavame až po dokončení podláh. V stolárskej výrobe rozhodujú milimetre.“</p>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#d98288;margin-bottom:16px">Takto nie</p>
+        <div style="border-left:2px solid #8a3b40;padding-left:20px;display:flex;flex-direction:column;gap:14px">
+          <p style="font-size:17px;line-height:1.5;color:#9fb3bf">„Sme lídrom na trhu rekonštrukcií s dôrazom na kvalitu a spokojnosť zákazníka.“</p>
+          <p style="font-size:17px;line-height:1.5;color:#9fb3bf">„Nábytok, medzi ktorým a stenou nezostane škára.“ <span style="color:#d98288">— sľub, ktorý sa nedá dodržať</span></p>
+        </div>
+      </div>
+    </div>
+    <ul class="rules" style="margin-top:clamp(32px,4vw,48px);max-width:72ch">
+      <li style="color:#9fb3bf"><b style="color:var(--ink-on-deep)">Konkrétne číslo porazí prídavné meno.</b> „50 €“ namiesto „férové ceny“.</li>
+      <li style="color:#9fb3bf"><b style="color:var(--ink-on-deep)">Povedz, čo v cene nie je.</b> To je vec, ktorú konkurencia zamlčí a ktorá vám získa dôveru.</li>
+      <li style="color:#9fb3bf"><b style="color:var(--ink-on-deep)">Nesľubuj nič, čo sa dá zmerať a vyvrátiť.</b> Jedna taká veta na webe stačí na spor pri odovzdaní.</li>
+      <li style="color:#9fb3bf"><b style="color:var(--ink-on-deep)">Žiadne výkričníky, žiadne emoji, žiadne „kliknite tu“.</b></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.diff{width:100%;min-width:620px;border-collapse:collapse;font-size:15px}
+.diff th,.diff td{text-align:left;padding:15px 18px 15px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.diff th{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);border-bottom:1px solid var(--ink)}
+.diff td:first-child{font-weight:600;width:30%}
+.diff td:nth-child(2){color:var(--ink-muted);width:32%}
+</style>
+<section class="sec sec--alt">
+  <div class="wrap">
+    <p class="num">09</p>
+    <p class="eyebrow">Zmena</p>
+    <h2 class="statement">Čo z terajšieho návrhu vypadáva.<br><span class="sub">Toto je cena za tento systém.</span></h2>
+    <p class="lede" style="margin-top:24px">Terajší návrh v plátne je tmavý, gradientový a zaoblený. Weitzovský systém je svetlý, plochý a hranatý. Nedá sa mať oboje — buď fotky nesú stránku, alebo ju nesie svetlo a gradient. Toto je zoznam toho, čo sa vypína.</p>
+    <div class="tablewrap" style="margin-top:clamp(28px,3.5vw,44px)">
+    <table class="diff">
+      <tr><th>Prvok</th><th>Doteraz</th><th>Podľa tohto manuálu</th></tr>
+      <tr><td>Pozadie stránky</td><td>Gradient #22343F → #0F1920 na celú výšku</td><td>Biela. Tmavá len ako kotva, najviac 3× na stránku</td></tr>
+      <tr><td>Panely</td><td>Gradient, zaoblenie 14 px, tieň 60 px</td><td>Hranaté, vlasová linka, bez tieňa</td></tr>
+      <tr><td>Svetelné kruhy v hero</td><td>Dva rozostrené kruhy, blur 90 px</td><td>Preč. Hero nesie fotka alebo video</td></tr>
+      <tr><td>Zelená v texte</td><td>#51AE4B na tmavom</td><td>Na tmavom #51AE4B, na svetlom #2F7A2B</td></tr>
+      <tr><td>Druhý riadok nadpisu</td><td>Spectral 300 kurzíva</td><td>Zostáva. Jediná vec, ktorá prežíva bez zmeny</td></tr>
+      <tr><td>Nadpisy sekcií</td><td>Pomenovania („Ceny a záruka“)</td><td>Vety s bodkou („Cenu poznáte pred výjazdom.“)</td></tr>
+      <tr><td>Štítok nad nadpisom</td><td>Verzálky, zelená</td><td>To isté + predpona <code>//</code></td></tr>
+      <tr><td>Fotky</td><td>Zástupné plochy</td><td>Povinné. Bez nich sa stránka nespúšťa</td></tr>
+    </table>
+    </div>
+    <p style="margin-top:28px;font-size:15px;line-height:1.6;max-width:70ch"><strong>Čo sa tým stráca:</strong> terajší návrh vyzerá drahšie na prvý pohľad. Tmavý web s gradientom pôsobí prémiovo aj prázdny. Svetlý fotkový web vyzerá dobre len vtedy, keď sú fotky dobré — a vyzerá lacno, keď nie sú. <strong>Čo sa tým získava:</strong> web, ktorý nevyzerá ako každý druhý AI návrh, ktorý sa lepšie číta na telefóne na stavbe a ktorý sa dá plniť ďalej bez toho, aby sa rozpadol.</p>
+  </div>
+</section>
+
+<style>
+.check{margin:clamp(28px,3.5vw,44px) 0 0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.check li{display:grid;grid-template-columns:28px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.55}
+.check li i{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--ink-muted);padding-top:3px;font-variant-numeric:tabular-nums}
+.check li b{font-weight:600}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <p class="num">10</p>
+    <p class="eyebrow">Pred spustením</p>
+    <h2 class="statement">Kontrolný zoznam.<br><span class="sub">Keď niečo nesedí, stránka nejde von.</span></h2>
+    <ol class="check">
+      <li><i>01</i><span><b>Každá sekcia začína popiskom s //</b> a nadpisom, ktorý je veta s bodkou.</span></li>
+      <li><i>02</i><span><b>Žiadne zaoblenie</b> okrem tlačidiel a štítkov. Žiadny gradient. Žiadny rozostrený kruh.</span></li>
+      <li><i>03</i><span><b>Tmavé sekcie najviac tri</b> na stránku a nikdy dve za sebou.</span></li>
+      <li><i>04</i><span><b>Zelený text na svetlom je #2F7A2B</b>, nie #51AE4B. Skontrolovať každý odkaz.</span></li>
+      <li><i>05</i><span><b>Všetky fotky 10:7</b> okrem hero. Žiadna fotobanka.</span></li>
+      <li><i>06</i><span><b>Každé číslo má odkaz</b> na miesto, kde sa dá overiť.</span></li>
+      <li><i>07</i><span><b>Pri 390 px</b> stránka neroluje do strany a nič sa neoreže.</span></li>
+      <li><i>08</i><span><b>Farba značky</b> (červená, modrá, čierna) len na stránke tej značky a v jej karte.</span></li>
+      <li><i>09</i><span><b>Žiadna veta, ktorá sľubuje merateľný výsledok</b>, ktorý sa nedá dodržať.</span></li>
+      <li><i>10</i><span><b>Dve písma</b>: Montserrat 300–700, Spectral 300/400. Tretie sa nenačítava. Playfair Display je zakázaný.</span></li>
+      <li><i>11</i><span><b>Zápis v obchodnom registri</b> je na /kontakt a v zásadách ochrany údajov. Z pätičky je preč, ale z webu nesmie zmiznúť.</span></li>
+      <li><i>12</i><span><b>Text v riadku do 66 znakov.</b> Širší odsek sa na veľkom monitore nečíta.</span></li>
+      <li><i>13</i><span><b>Prvý snímok je úplný.</b> Nič nečaká v <code>opacity: 0</code> na scroll. Vypni JavaScript a stránka sa musí dať prečítať celá.</span></li>
+      <li><i>14</i><span><b>Jeden typ pohybu</b> na celom webe: posun 20 px nahor, 520 ms. Žiadne napočítavanie čísel, žiadny smooth-scroll, žiadny vodorovný scroll.</span></li>
+      <li><i>15</i><span><b>Reduced motion funguje.</b> Zapni si ho v nastaveniach telefónu a prejdi celú stránku — nič sa nesmie stratiť.</span></li>
+      <li><i>16</i><span><b>Na mobile sa hero video nespúšťa</b> a žiadne video nemá zvuk.</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer style="background:var(--deep);color:var(--ink-on-deep);padding:clamp(48px,6vw,80px) 0">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start">
+    <div style="max-width:40ch">
+      <span style="font-weight:700;font-size:17px;letter-spacing:-0.02em">Profi&nbsp;Prerábky <span style="color:var(--green)">team</span></span>
+      <p style="margin-top:12px;font-size:14px;line-height:1.7;color:#9fb3bf">Manuál webového dizajnu, verzia 1. Záväzné hodnoty žijú v dizajn systéme Profi Prerábky — keď sa rozídu, platí dizajn systém. Tento dokument hovorí, ako sa z nich skladá stránka.</p>
+    </div>
+    <div style="font-size:14px;line-height:1.9;color:#9fb3bf">
+      <span style="display:block;color:var(--ink-on-deep);font-weight:600;margin-bottom:6px">Zdroj štruktúry</span>
+      <a href="https://www.weitz.com" style="color:var(--green)">weitz.com</a> — The Weitz Company, od roku 1855
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var cards = document.getElementById('demoCards');
+  var btn = document.getElementById('play');
+  if (!cards || !btn) return;
+  function play(){
+    cards.classList.remove('playing');
+    void cards.offsetWidth;
+    cards.classList.add('playing');
+  }
+  btn.addEventListener('click', play);
+  if ('IntersectionObserver' in window) {
+    var seen = false;
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting && !seen) { seen = true; play(); io.disconnect(); } });
+    }, { threshold: 0.15 });
+    io.observe(cards);
+  }
+})();
+</script>
+</body>
+</html>
